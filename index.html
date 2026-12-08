@@ -88,6 +88,69 @@ button{font:inherit}
  .final-page .content{justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+@import url('https://fonts.googleapis.com/css2?family=Marck+Script&family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+:root{--ink:#16334d;--blue:#244f70;--ice:#eaf3f7;--paper:#fbfaf4;--gold:#b58a4b;--muted:#71899a;--serif:'Cormorant Garamond',Georgia,serif}
+html{background:#dcebf2}
+body{color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;background:linear-gradient(180deg,#eaf5fa 0%,#d9eaf2 48%,#c9dce8 100%)}
+.snow{opacity:.42;background-image:radial-gradient(2px 2px at 12% 18%,#fff 55%,transparent 60%),radial-gradient(1px 1px at 82% 15%,#fff 55%,transparent 60%),radial-gradient(2px 2px at 72% 38%,#fff 55%,transparent 60%),radial-gradient(1px 1px at 26% 48%,#fff 55%,transparent 60%),radial-gradient(1px 1px at 91% 63%,#fff 55%,transparent 60%),radial-gradient(2px 2px at 8% 72%,#fff 55%,transparent 60%)}
+.envelope{width:min(438px,100%);min-height:min(610px,calc(100svh - 48px));padding:34px 28px 58px;justify-content:flex-end;color:#173c5b;border:10px solid #f8f7ef;outline:1px solid #91adc0;outline-offset:5px;border-radius:2px;background-image:linear-gradient(180deg,transparent 58%,rgba(250,250,244,.06) 68%,rgba(250,250,244,.88) 83%,#fbfaf4 100%),url('https://magic-craftroom.ru/wa-data/public/shop/products/89/05/589/images/13044/13044.970.jpg');background-position:center;background-size:cover;box-shadow:0 24px 60px #35546a38}
+.envelope:before,.envelope:after{display:none}
+.envelope .seal{display:none}
+.envelope h1{font:400 clamp(2.5rem,9vw,4rem)/1.05 'Marck Script',cursive;color:#173c5b;text-shadow:0 1px #fff;margin:0 0 15px}
+.envelope p{display:none}
+.open-btn,.nav-btn{border:1px solid #244f70;background:#244f70;color:#fffdf5;border-radius:2px;letter-spacing:.08em;text-transform:none;font:600 1rem 'Cormorant Garamond',serif}
+.open-btn:hover,.nav-btn:hover{background:#173c5b;color:white}
+.hint{display:none}
+.book-wrap{padding-top:28px}
+.book{filter:drop-shadow(0 18px 26px #42647b38)}
+.page{background:#fbfaf4;border:1px solid #d5e0df;border-radius:2px;box-shadow:inset 0 0 0 7px #fbfaf4,inset 0 0 0 8px #d5e2e4,0 2px 0 #fff}
+.page.active{animation:appear .45s ease both}
+.page.cover{color:#173c5b;border:8px solid #fbfaf4;outline:1px solid #a9bfca;outline-offset:-14px;background:radial-gradient(ellipse at 50% 34%,rgba(255,255,255,.92),rgba(230,242,247,.7) 43%,rgba(183,210,225,.86) 100%),linear-gradient(180deg,#e9f4f8 0%,#d8e9f0 60%,#9fbaca 100%)}
+.page.cover.active{background-image:linear-gradient(180deg,rgba(239,247,249,.25),rgba(235,244,246,.12)),url('https://magic-craftroom.ru/wa-data/public/shop/products/89/05/589/images/13044/13044.970.jpg');background-size:cover;background-position:center}
+.cover:before{content:"";inset:13px;border:1px solid #9db8c8;padding:0;display:block}
+.cover:after{content:"";height:34%;position:absolute;bottom:0;left:0;right:0;background:linear-gradient(0deg,rgba(249,249,242,.96),rgba(249,249,242,0));pointer-events:none}
+.cover .overline{color:#315d78}
+.cover h2{font:400 clamp(3.2rem,10vw,6rem)/.95 'Marck Script',cursive;color:#173c5b;text-shadow:0 1px 0 #fff;margin:24px 0 15px}
+.cover h2 span{color:#315d78}
+.cover p{color:#294c63;font-size:1.28rem;line-height:1.4;text-shadow:0 1px 0 #fff;max-width:430px}
+.cover .date{color:#315d78}
+.cover .cover-start{background:#244f70;border-color:#244f70;color:#fff}
+.photo{border:8px solid #fbfaf4;background-color:#dbe9ee}
+.photo:after{background:linear-gradient(0deg,#173b5422,transparent 55%)}
+.content{padding:clamp(28px,5vw,54px);background:radial-gradient(ellipse at 100% 0%,rgba(222,237,241,.55),transparent 42%),#fbfaf4}
+.content:after{right:22px;top:22px;width:25px;height:25px;border-color:#9bb6c3}
+.chapter{font:600 .75rem 'Cormorant Garamond',serif;letter-spacing:.18em;color:#6b8da0}
+.content h2{font:500 clamp(2.5rem,5.5vw,4rem)/.98 'Marck Script',cursive;letter-spacing:0;color:#173c5b}
+.lead{font:italic 1.28rem/1.35 'Cormorant Garamond',serif;color:#42647a}
+.details{font:500 1.02rem/1.6 'Cormorant Garamond',Georgia,serif;color:#354f5d}
+.time{border-color:#a9c0c9;color:#52778d;font:600 .83rem 'Cormorant Garamond',serif;letter-spacing:.1em}
+.page-number{color:#8aa2ad}
+.nav{color:#315d78;font:600 .8rem 'Cormorant Garamond',serif}
+.nav-btn{background:#f9faf5;color:#244f70;border-color:#a9bfca}
+.nav-btn:hover{background:#e8f1f3;color:#173c5b}
+.progress{background:#ffffffaa}.progress span{background:#6e9bb1}
+.final-page{background-image:url('https://magic-craftroom.ru/wa-data/public/shop/products/89/05/589/images/13044/13044.970.jpg')!important;background-size:cover!important;background-position:center!important;border:9px solid #fbfaf4!important;outline:1px solid #9db8c8}
+.final-page:before{content:"";inset:14px;border:1px solid #9db8c8;display:block}
+.final-page:after{content:"";height:38%;background:linear-gradient(0deg,rgba(249,249,242,.98),rgba(249,249,242,0));}
+.final-page .content{background:linear-gradient(180deg,transparent 0%,rgba(250,250,244,.78) 28%,#fbfaf4 75%);justify-content:flex-end}
+.final-page .content h2{font:400 clamp(3.5rem,9vw,5.7rem)/.95 'Marck Script',cursive;color:#173c5b}
+.final-page .lead{font:400 2rem 'Marck Script',cursive;color:#315d78}
+.final-page .time{font:400 1.8rem 'Marck Script',cursive;color:#315d78;border:0}
+.replay-btn{border:1px solid #244f70;background:#244f70;color:#fffdf5;border-radius:2px;font:600 1rem 'Cormorant Garamond',serif}
+.replay-btn:hover{background:#173c5b}
+@media(max-width:640px){
+ .envelope{min-height:min(610px,calc(100svh - 60px));padding-bottom:54px}
+ .page.cover.active{background-position:center}
+ .cover h2{font-size:3.6rem}
+ .cover p{font-size:1.15rem}
+ .content{padding:23px 24px 48px}
+ .content h2{font-size:2.9rem}
+ .lead{font-size:1.17rem}
+ .details{font-size:.98rem}
+ .final-page .content{justify-content:flex-end;padding-bottom:72px}
+}
+
 </style>
 </head>
 <body>
