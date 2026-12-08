@@ -669,6 +669,15 @@ function show(n){
 document.getElementById('unseal').addEventListener('click',()=>{
  const sheet=gate.querySelector('.envelope');
  const rect=sheet.getBoundingClientRect();
+ /* Reveal the cover underneath before the opening leaf starts to fall. */
+ wrap.classList.add('show');
+ wrap.style.position='fixed';
+ wrap.style.inset='0';
+ wrap.style.zIndex='1';
+ gate.style.position='fixed';
+ gate.style.inset='0';
+ gate.style.zIndex='2';
+ gate.style.background='transparent';
  const falling=sheet.cloneNode(true);
  falling.classList.add('calendar-falling','falling-now');
  falling.style.position='fixed';
@@ -684,8 +693,9 @@ document.getElementById('unseal').addEventListener('click',()=>{
  setTimeout(()=>{
   falling.remove();
   gate.style.display='none';
-  wrap.classList.add('show');
-  show(0);
+  wrap.style.position='';
+  wrap.style.inset='';
+  wrap.style.zIndex='';
   window.scrollTo({top:0,behavior:'smooth'});
  },900);
 });
