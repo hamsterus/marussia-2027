@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071b2b">
-<meta name="description" content="Подарочное путешествие Маруси на Кольский полуостров — 31 января — 5 февраля 2027.">
-<title>Маруся, на край света! — Кольский, 2027</title>
+<meta name="description" content="Маруся в Заполярье — путешествие на Кольский полуостров, 31 января — 5 февраля 2027.">
+<title>Маруся в Заполярье — Кольский, 2027</title>
 <style>
 :root{--night:#071b2b;--deep:#0d2b3b;--ice:#dff4ef;--mint:#9ed9c7;--gold:#f2d69a;--cream:#fff8e9;--muted:#b7c9c8;--line:rgba(223,244,239,.16);--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--night);color:var(--cream);font-family:var(--sans);line-height:1.55}
 a{color:inherit}
-.hero{min-height:94svh;position:relative;display:grid;place-items:center;overflow:hidden;text-align:center;padding:80px 22px 76px;background:radial-gradient(ellipse at 50% 20%,rgba(92,191,164,.22),transparent 40%),linear-gradient(180deg,#071827 0%,#102f40 58%,#183c4a 100%)}
+.hero{min-height:94svh;position:relative;display:grid;place-items:center;overflow:hidden;text-align:center;padding:80px 22px 76px;background:linear-gradient(180deg,rgba(4,17,28,.32),rgba(4,17,28,.62)),url("https://commons.wikimedia.org/wiki/Special:FilePath/Всполох.jpg?width=2200") center 48%/cover no-repeat,linear-gradient(180deg,#071827 0%,#102f40 58%,#183c4a 100%)}
 .hero:before,.hero:after{content:"";position:absolute;inset:auto -15% 12%;height:42%;border-radius:50%;filter:blur(35px);opacity:.48;pointer-events:none}
 .hero:before{background:linear-gradient(90deg,transparent,#3b9c8c 35%,#9dcf9d 54%,#597caa 72%,transparent);transform:rotate(-9deg)}
 .hero:after{inset:18% -20% auto;height:24%;background:linear-gradient(90deg,transparent,#3c8d8a 40%,#8bbd9e 58%,transparent);transform:rotate(8deg);opacity:.25}
@@ -40,7 +40,7 @@ h2{font:400 clamp(2.2rem,6vw,4rem)/1.08 var(--serif);margin:12px 0 18px;letter-s
 .days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .day{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(24,62,75,.9),rgba(10,34,48,.96));padding:25px;min-height:250px}
 .day:before{content:attr(data-symbol);position:absolute;right:18px;top:2px;font-size:5.2rem;opacity:.13;filter:grayscale(1)}
-.day-top{display:flex;align-items:center;gap:12px;margin-bottom:17px}
+.day-photo{display:block;width:100%;height:170px;object-fit:cover;border-radius:13px;margin:0 0 18px;border:1px solid var(--line)}\n.day-top{display:flex;align-items:center;gap:12px;margin-bottom:17px}
 .day-num{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(242,214,154,.12);border:1px solid rgba(242,214,154,.38);color:var(--gold);font:1rem var(--serif)}
 .day-date{color:var(--gold);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;font-weight:750}
 .day h3{font:400 1.75rem/1.15 var(--serif);margin:0 0 10px}
@@ -76,7 +76,7 @@ h2{font:400 clamp(2.2rem,6vw,4rem)/1.08 var(--serif);margin:12px 0 18px;letter-s
 .extra-card{padding:24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(25,62,74,.7),rgba(10,34,48,.8))}
 .extra-card h3{font:400 1.5rem var(--serif);margin:0 0 8px}
 .extra-card p{color:var(--muted);font-size:.88rem;margin:0}
-.extra-card .status{display:inline-block;margin-top:14px;color:var(--gold);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+.credits{color:#8fa7a4;font-size:.72rem;line-height:1.7;text-align:center;margin:26px auto 0;max-width:760px}.credits a{color:#b7c9c8}\n.extra-card .status{display:inline-block;margin-top:14px;color:var(--gold);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
 .footer{padding:70px 20px 36px;text-align:center;background:radial-gradient(ellipse at 50% 0,rgba(72,145,128,.18),transparent 55%)}
 .footer .snow{color:var(--gold);font-size:1.5rem;letter-spacing:.5em}
 .footer h2{font-size:clamp(2.3rem,7vw,4.5rem);margin:18px 0}
@@ -104,8 +104,8 @@ h2{font:400 clamp(2.2rem,6vw,4rem)/1.08 var(--serif);margin:12px 0 18px;letter-s
 <header class="hero" id="top">
  <div class="stars" aria-hidden="true"></div>
  <div class="hero-inner">
-  <div class="eyebrow">Подарок, который станет приключением</div>
-  <h1>Маруся,<span>на край света!</span></h1>
+  <div class="eyebrow">Большое зимнее приключение</div>
+  <h1>Маруся <span>в Заполярье</span></h1>
   <p class="hero-sub">Туда, где зимнее море встречается с горами,<br>а небо умеет светиться.</p>
   <div class="date-ribbon">✦ &nbsp; 31 января — 5 февраля 2027 &nbsp; ✦</div>
   <a class="scroll" href="#journey">Открыть путешествие</a>
@@ -140,28 +140,28 @@ h2{font:400 clamp(2.2rem,6vw,4rem)/1.08 var(--serif);margin:12px 0 18px;letter-s
   </article>
   <article class="day" data-symbol="❄️">
    <div class="day-top"><div class="day-num">01</div><div class="day-date">Понедельник · февраль</div></div>
-   <h3>Снегоходы и сияние</h3>
+   <img class="day-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Tundra%20on%20the%20Kola%20Peninsula%2C%20Russia.jpg?width=1200" alt="Зимняя тундра Кольского полуострова" loading="lazy"><h3>Снегоходы и сияние</h3>
    <p>Днём — снежная трасса «Восхождение», вечером — первая охота за северным сиянием.</p>
    <span class="tag">Снегоходы · 12:00</span>
    <details><summary>План дня</summary><p>В 12:00 — заезд по трассе №2 «Восхождение»: один снегоход на двоих, экипировка нужна обоим. Продолжительность заезда уточняется. После 21:00 — выезд на охоту за северным сиянием. Если между активностями останется время и будут открыты, попробуем увидеть городские места: памятник «Алёша» и колесо обозрения у Семёновского озера. Это гибкий план, не обязательная часть программы.</p></details>
   </article>
   <article class="day" data-symbol="🌊">
    <div class="day-top"><div class="day-num">02</div><div class="day-date">Вторник · февраль</div></div>
-   <h3>Край земли — Териберка</h3>
+   <img class="day-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Teriberka%20on%20the%20Kola%20Peninsula%2C%20Russia.jpg?width=1200" alt="Побережье Териберки на Кольском полуострове" loading="lazy"><h3>Край земли — Териберка</h3>
    <p>Место, где заканчивается дорога и начинается большое арктическое море.</p>
    <span class="tag">Экскурсия · Териберка</span>
    <details><summary>Что нас ждёт</summary><p>Целый день на побережье Баренцева моря: северные пейзажи, суровый ветер, простор и фотографии, которые захочется пересматривать. Детали остановок зависят от погоды и состояния дороги.</p></details>
   </article>
   <article class="day" data-symbol="🦌">
    <div class="day-top"><div class="day-num">03</div><div class="day-date">Среда · февраль</div></div>
-   <h3>В гости к саамам</h3>
+   <img class="day-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Reindeer%20and%20sleds%20at%20the%20Winter%20Festival%20in%20Lovozero%2C%20Kola%20Peninsula.jpg?width=1200" alt="Олени и сани на зимнем празднике в Ловозере" loading="lazy"><h3>В гости к саамам</h3>
    <p>Знакомство с культурой коренных народов Севера и обед в саамской деревне.</p>
    <span class="tag">Ориентир выезда · 09:00–09:30</span>
    <details><summary>План дня</summary><p>Ориентировочное возвращение в Мурманск — 16:00–17:00. Саамский обед включён в программу. После возвращения можно будет спокойно отдохнуть. Посещение ледокола «Ленин» в этот день пока не закладываем: музей обычно закрывается раньше нашего возвращения.</p></details>
   </article>
   <article class="day" data-symbol="🏔️">
    <div class="day-top"><div class="day-num">04</div><div class="day-date">Четверг · февраль</div></div>
-   <h3>Хибины и Кировск</h3>
+   <img class="day-photo" src="https://commons.wikimedia.org/wiki/Special:FilePath/Chibiny.jpg?width=1200" alt="Горы Хибины" loading="lazy"><h3>Хибины и Кировск</h3>
    <p>Большие горы, заснеженные долины и совсем другой северный пейзаж.</p>
    <span class="tag">Экскурсия · 11–13 часов</span>
    <details><summary>План дня</summary><p>Почти целый день проведём в зимнем Кировске и Хибинах. Тёплая одежда, заряженные телефоны и фотоаппараты — обязательны. Точный маршрут зависит от погодных условий.</p></details>
@@ -220,7 +220,7 @@ h2{font:400 clamp(2.2rem,6vw,4rem)/1.08 var(--serif);margin:12px 0 18px;letter-s
 
 <footer class="footer">
  <div class="snow">✦ ❄ ✦</div>
- <h2>Север уже ждёт нас</h2>
+ <h2>Маруся в Заполярье</h2>
  <p>31 января — 5 февраля 2027<br>Маруся и папа · большое заполярное приключение</p>
  <a class="toplink" href="#top">↑ Наверх</a>
  <small>Сделано с любовью и предвкушением путешествия</small>
