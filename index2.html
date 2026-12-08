@@ -457,3 +457,101 @@ let startX=0;document.getElementById('book').addEventListener('touchstart',e=>{s
 </script>
 </body>
 </html>
+
+/* Make the cover and closing slide use the exact same tear-off calendar leaf */
+.page.cover.active,
+.page.final-page.active{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:440px;
+  padding:70px 34px 48px;
+  background:var(--cal-paper)!important;
+  color:var(--cal-ink)!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  box-shadow:0 10px 0 var(--cal-shadow),0 18px 26px #263b4855!important;
+}
+.page.cover.active:before,
+.page.final-page.active:before{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:100%;top:auto;
+  height:45px;
+  display:block;
+  background:var(--cal-red);
+  border:0;
+  z-index:2;
+  pointer-events:none;
+}
+.page.cover.active:after,
+.page.final-page.active:after{
+  content:"";
+  position:absolute;
+  left:0;right:0;top:0;bottom:auto;
+  height:10px;
+  display:block;
+  padding:0;
+  background:
+    linear-gradient(-45deg,var(--cal-paper) 10px,transparent 0) 0 0/10px 18px repeat-x,
+    linear-gradient(45deg,var(--cal-paper) 10px,transparent 0) 5px 0/10px 18px repeat-x;
+  z-index:5;
+  pointer-events:none;
+}
+.page.cover.active h2,
+.page.final-page.active .content h2{
+  color:var(--cal-red)!important;
+  font:700 clamp(3rem,9vw,5rem)/.98 'Zilla Slab',serif!important;
+  text-shadow:none!important;
+  letter-spacing:0;
+}
+.page.cover.active h2 span{color:var(--cal-ink)!important}
+.page.cover.active p{
+  color:#555!important;
+  font:italic 1.12rem/1.48 'Zilla Slab',serif!important;
+  text-shadow:none!important;
+}
+.page.cover.active .cover-start,
+.page.final-page.active .replay-btn{
+  margin-top:24px;
+  background:var(--cal-red)!important;
+  color:#fff!important;
+  border:0!important;
+  border-radius:0!important;
+  font:600 1rem 'Zilla Slab',serif!important;
+  box-shadow:none!important;
+}
+.page.final-page.active .content{
+  display:flex;
+  flex:1 1 auto;
+  width:100%;
+  min-height:0;
+  align-items:center;
+  justify-content:center;
+  padding:30px 28px;
+  background:transparent!important;
+  text-align:center;
+}
+.page.final-page.active .content:before,
+.page.final-page.active .content:after{display:none!important}
+.page.final-page.active .lead{
+  color:#555!important;
+  font:italic 1.6rem 'Zilla Slab',serif!important;
+  text-shadow:none!important;
+}
+.page.final-page.active .time{
+  color:#555!important;
+  font:600 1rem 'Zilla Slab',serif!important;
+  text-shadow:none!important;
+  border:0!important;
+}
+@media(max-width:640px){
+  .page.cover.active,.page.final-page.active{
+    min-height:calc(100svh - 155px);
+    padding:56px 24px 40px;
+  }
+  .page.cover.active h2,.page.final-page.active .content h2{font-size:3.35rem!important}
+  .page.final-page.active .content{padding:28px 18px}
+}
