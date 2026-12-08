@@ -138,12 +138,12 @@ button{font:inherit}
    <div class="content"><h2>С Новым<br>годом!</h2><p class="lead">Люблю тебя!</p><div class="time">Папа</div><button class="replay-btn" id="replay">Посмотреть ещё раз</button></div>
   </article>
  </div>
- <div class="nav" id="navigation"><button class="nav-btn" id="prev" disabled>← Назад</button><div class="counter" id="counter">Обложка</div><button class="nav-btn" id="next">Дальше →</button></div>
+ <div class="nav" id="navigation"><button class="nav-btn" id="prev" disabled>← Назад</button><button class="nav-btn" id="next">Дальше →</button></div>
  <div class="progress" id="progressTrack"><span id="progress"></span></div>
 </main>
 <script>
-(()=>{const gate=document.getElementById('gate'),wrap=document.getElementById('bookWrap'),pages=[...document.querySelectorAll('.page')],prev=document.getElementById('prev'),next=document.getElementById('next'),counter=document.getElementById('counter'),progress=document.getElementById('progress'),navigation=document.getElementById('navigation'),progressTrack=document.getElementById('progressTrack');let index=0;
-function show(n){index=Math.max(0,Math.min(pages.length-1,n));pages.forEach((p,i)=>{p.classList.toggle('active',i===index)});prev.disabled=index===0;next.disabled=index===pages.length-1;navigation.style.display=index===pages.length-1?'none':'flex';progressTrack.style.display=index===pages.length-1?'none':'block';counter.textContent=index===0?'Приглашение':index===pages.length-1?'Финал':('Страница '+index+' из 7');progress.style.width=(index/(pages.length-1)*100)+'%';}
+(()=>{const gate=document.getElementById('gate'),wrap=document.getElementById('bookWrap'),pages=[...document.querySelectorAll('.page')],prev=document.getElementById('prev'),next=document.getElementById('next'),progress=document.getElementById('progress'),navigation=document.getElementById('navigation'),progressTrack=document.getElementById('progressTrack');let index=0;
+function show(n){index=Math.max(0,Math.min(pages.length-1,n));pages.forEach((p,i)=>{p.classList.toggle('active',i===index)});prev.disabled=index===0;next.disabled=index===pages.length-1;navigation.style.display=index===pages.length-1?'none':'flex';progressTrack.style.display=index===pages.length-1?'none':'block';progress.style.width=(index/(pages.length-1)*100)+'%';}
 document.getElementById('unseal').addEventListener('click',()=>{gate.style.display='none';wrap.classList.add('show');show(0);window.scrollTo({top:0,behavior:'smooth'})});
 prev.addEventListener('click',()=>show(index-1));next.addEventListener('click',()=>show(index+1));
 document.querySelector('[data-next]').addEventListener('click',()=>show(1));
