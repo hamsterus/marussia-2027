@@ -635,14 +635,13 @@ body{font-family:'Zilla Slab',serif;color:var(--cal-ink);overflow-x:hidden}
    <div class="content"><h2>С Новым<br>годом!</h2><p class="lead">Люблю тебя!</p><div class="time">Папа</div><button class="replay-btn" id="replay" type="button">Посмотреть ещё раз</button></div>
   </article>
  </div>
- <div class="nav" id="navigation"><button class="nav-btn" id="prev" disabled>← Назад</button><button class="nav-btn" id="next">Дальше →</button></div>
- <div class="progress" id="progressTrack"><span id="progress"></span></div>
 </main>
 <script>
-(()=>{const gate=document.getElementById('gate'),wrap=document.getElementById('bookWrap'),book=document.getElementById('book'),pages=[...document.querySelectorAll('.page')],prev=document.getElementById('prev'),next=document.getElementById('next'),progress=document.getElementById('progress'),navigation=document.getElementById('navigation'),progressTrack=document.getElementById('progressTrack');let index=0;
+(()=>{const gate=document.getElementById('gate'),wrap=document.getElementById('bookWrap'),book=document.getElementById('book'),pages=[...document.querySelectorAll('.page')];let index=0,turning=false;
 function show(n){
  const target=Math.max(0,Math.min(pages.length-1,n));
- if(target===index)return;
+ if(target===index||turning)return;
+ turning=true;
  const current=pages[index];
  if(current&&current.classList.contains('active')){
   const bookRect=book.getBoundingClientRect();
@@ -661,15 +660,11 @@ function show(n){
   falling.style.pointerEvents='none';
   book.appendChild(falling);
   requestAnimationFrame(()=>falling.classList.add('falling-now'));
-  setTimeout(()=>falling.remove(),950);
+  setTimeout(()=>{falling.remove();turning=false;},950);
  }
  index=target;
  pages.forEach((p,i)=>p.classList.toggle('active',i===index));
- prev.disabled=index===0;
- next.disabled=index===pages.length-1;
- navigation.style.display=index===pages.length-1?'none':'flex';
- progressTrack.style.display=index===pages.length-1?'none':'block';
- progress.style.width=(index/(pages.length-1)*100)+'%';
+
 }
 document.getElementById('unseal').addEventListener('click',()=>{
  const sheet=gate.querySelector('.envelope');
@@ -694,11 +689,10 @@ document.getElementById('unseal').addEventListener('click',()=>{
   window.scrollTo({top:0,behavior:'smooth'});
  },900);
 });
-prev.addEventListener('click',()=>show(index-1));next.addEventListener('click',()=>show(index+1));
-document.querySelector('[data-next]').addEventListener('click',()=>show(1));
+book.addEventListener('click',e=>{if(e.target.closest('#replay'))return;const page=e.target.closest('.page');if(page&&page.classList.contains('active')&&index<pages.length-1)show(index+1);});
 window.replayBook=()=>{show(0);window.scrollTo({top:0,behavior:'smooth'});};document.getElementById('replay').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();show(0);window.scrollTo({top:0,behavior:'smooth'});});
-document.addEventListener('keydown',e=>{if(wrap.classList.contains('show')){if(e.key==='ArrowRight')show(index+1);if(e.key==='ArrowLeft')show(index-1)}});
-let startX=0;document.getElementById('book').addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX},{passive:true});document.getElementById('book').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>55)show(index+(dx<0?1:-1))},{passive:true});
+document.addEventListener('keydown',e=>{if(wrap.classList.contains('show')&&e.key==='ArrowRight')show(index+1)});
+let startX=0;document.getElementById('book').addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX},{passive:true});document.getElementById('book').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-startX;if(dx< -55)show(index+1)},{passive:true});
 })();
 </script>
 </body>
