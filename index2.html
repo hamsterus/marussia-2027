@@ -530,6 +530,42 @@ body{font-family:'Zilla Slab',serif;color:var(--cal-ink);overflow-x:hidden}
   .envelope{margin-top:38px;min-height:min(520px,calc(100svh - 110px))}
   .page.cover.active{margin-top:38px;min-height:calc(100svh - 193px)}
 }
+
+/* The opening calendar leaf tears away just like every following page */
+.envelope.calendar-falling{
+  overflow:visible!important;
+  transform-origin:top left;
+  box-shadow:0 10px 0 var(--cal-shadow),0 18px 30px #263b4855!important;
+}
+.envelope.calendar-falling.falling-now{
+  animation:calendarPageTear .88s cubic-bezier(.45,.02,.72,.48) forwards!important;
+}
+.page.calendar-falling.cover{
+  overflow:visible!important;
+  margin-top:45px;
+  min-height:440px;
+  display:flex!important;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:70px 34px 48px;
+  background:var(--cal-paper)!important;
+  color:var(--cal-ink)!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:0 10px 0 var(--cal-shadow),0 18px 26px #263b4855!important;
+}
+.page.calendar-falling.cover:before{
+  content:"";position:absolute;left:0;right:0;bottom:100%;top:auto;height:45px;
+  display:block;background:var(--cal-red);z-index:-1;pointer-events:none;
+}
+.page.calendar-falling.cover:after{
+  content:"";position:absolute;left:0;right:0;top:0;bottom:auto;height:10px;
+  display:block;padding:0;
+  background:linear-gradient(-45deg,var(--cal-paper) 10px,transparent 0) 0 0/10px 18px repeat-x,
+             linear-gradient(45deg,var(--cal-paper) 10px,transparent 0) 5px 0/10px 18px repeat-x;
+  z-index:5;pointer-events:none;
+}
 </style>
 </head>
 <body>
@@ -593,7 +629,6 @@ function show(n){
   const bookRect=book.getBoundingClientRect();
   const pageRect=current.getBoundingClientRect();
   const falling=current.cloneNode(true);
-  falling.classList.remove('active');
   falling.classList.add('calendar-falling');
   falling.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
   falling.style.position='absolute';
@@ -617,7 +652,29 @@ function show(n){
  progressTrack.style.display=index===pages.length-1?'none':'block';
  progress.style.width=(index/(pages.length-1)*100)+'%';
 }
-document.getElementById('unseal').addEventListener('click',()=>{gate.style.display='none';wrap.classList.add('show');show(0);window.scrollTo({top:0,behavior:'smooth'})});
+document.getElementById('unseal').addEventListener('click',()=>{
+ const sheet=gate.querySelector('.envelope');
+ const rect=sheet.getBoundingClientRect();
+ const falling=sheet.cloneNode(true);
+ falling.classList.add('calendar-falling','falling-now');
+ falling.style.position='fixed';
+ falling.style.left=rect.left+'px';
+ falling.style.top=rect.top+'px';
+ falling.style.width=rect.width+'px';
+ falling.style.height=rect.height+'px';
+ falling.style.margin='0';
+ falling.style.zIndex='9999';
+ falling.style.pointerEvents='none';
+ document.body.appendChild(falling);
+ sheet.style.visibility='hidden';
+ setTimeout(()=>{
+  falling.remove();
+  gate.style.display='none';
+  wrap.classList.add('show');
+  show(0);
+  window.scrollTo({top:0,behavior:'smooth'});
+ },900);
+});
 prev.addEventListener('click',()=>show(index-1));next.addEventListener('click',()=>show(index+1));
 document.querySelector('[data-next]').addEventListener('click',()=>show(1));
 window.replayBook=()=>{show(0);window.scrollTo({top:0,behavior:'smooth'});};document.getElementById('replay').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();show(0);window.scrollTo({top:0,behavior:'smooth'});});
