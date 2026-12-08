@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10263a">
+<meta name="description" content="Тайное зимнее приглашение для Маруси. Кольский полуостров, 31 января — 5 февраля 2027.">
+<title>Маруся в Заполярье — секретное приглашение</title>
+<style>
+:root{--ink:#172b3b;--blue:#203f56;--ice:#eaf1ed;--paper:#f5f0e5;--gold:#bd9653;--muted:#75838a;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+html{min-height:100%;background:#10263a}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 0%,#49677a 0,#1d3a50 43%,#0d2032 100%);overflow-x:hidden}
+button{font:inherit}
+.snow{position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(2px 2px at 12% 18%,#fff 55%,transparent 60%),radial-gradient(1px 1px at 82% 15%,#fff 55%,transparent 60%),radial-gradient(2px 2px at 72% 38%,#fff 55%,transparent 60%),radial-gradient(1px 1px at 26% 48%,#fff 55%,transparent 60%),radial-gradient(1px 1px at 91% 63%,#fff 55%,transparent 60%),radial-gradient(2px 2px at 8% 72%,#fff 55%,transparent 60%);z-index:0}
+.gate{position:relative;z-index:1;min-height:100svh;display:grid;place-items:center;padding:24px}
+.envelope{position:relative;overflow:hidden;border:2px solid #d8bd88;box-shadow:0 0 0 7px #d8bd8822,0 28px 90px #06152199;width:min(540px,100%);min-height:610px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:42px 28px;color:#f8f2e7;border:1px solid rgba(230,213,176,.55);outline:1px solid rgba(230,213,176,.18);outline-offset:8px;background:linear-gradient(160deg,rgba(18,43,61,.86),rgba(8,24,39,.96)),url('https://commons.wikimedia.org/wiki/Special:FilePath/Поземка.jpg?width=1400') center/cover;box-shadow:0 28px 90px #06152199}
+.envelope .tiny{font:700 .65rem/1.5 system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#e4c990}
+.envelope:before{content:"❄  🎅  ❄";position:absolute;top:24px;left:0;right:0;text-align:center;font-size:clamp(1.7rem,5vw,2.4rem);letter-spacing:.5em;filter:drop-shadow(0 2px 5px #061521)}
+.envelope:after{content:"🎄  ✨  🎄";position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:1.55rem;letter-spacing:.35em;filter:drop-shadow(0 2px 5px #061521)}
+.envelope .seal{width:78px;height:78px;border:1px solid #d6b77c;border-radius:50%;display:grid;place-items:center;margin:35px 0 25px;color:#e9d3a6;font-size:2rem;box-shadow:0 0 0 7px #d6b77c18,0 0 0 1px #d6b77c inset}
+.envelope h1{font:400 clamp(2.4rem,9vw,4.7rem)/1.04 var(--serif);margin:0 0 18px}
+.envelope p{font-size:1.08rem;line-height:1.7;color:#e0e5e0;max-width:350px;margin:0 auto 30px}
+.open-btn,.nav-btn{border:1px solid #d8bd88;background:#d8bd88;color:#1b3040;padding:14px 23px;border-radius:3px;letter-spacing:.12em;text-transform:uppercase;font:700 .68rem system-ui,sans-serif;cursor:pointer;transition:transform .2s,background .2s}
+.open-btn:hover,.nav-btn:hover{transform:translateY(-2px);background:#ecd6a7}
+.hint{margin-top:24px;color:#b8c5c6;font: .68rem system-ui,sans-serif;letter-spacing:.13em}
+.book-wrap{position:relative;z-index:1;display:none;min-height:100svh;padding:34px 18px 26px;align-items:center;justify-content:center;flex-direction:column}
+.book-wrap.show{display:flex;animation:appear .65s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.book{width:min(820px,100%);min-height:min(720px,calc(100svh - 155px));position:relative;perspective:1600px;filter:drop-shadow(0 26px 34px #06152188)}
+.page{display:none;position:relative;overflow:hidden;min-height:min(720px,calc(100svh - 155px));width:100%;background:var(--paper);border-radius:4px 13px 13px 4px;box-shadow:inset 12px 0 20px #172b3b12,0 2px 0 #fff8;border:1px solid #e8dfce}
+.page.active{display:grid;grid-template-columns: minmax(0,1.02fr) minmax(0,.98fr);animation:turnIn .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes turnIn{from{opacity:.25;transform:rotateY(-8deg) translateX(18px)}to{opacity:1;transform:none}}
+.page.cover{display:none;background:linear-gradient(140deg,#18364b,#0d2134 70%);color:#f7f1e4;border:1px solid #c6a66f}
+.page.cover.active{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:42px;background-image:linear-gradient(180deg,#0d2236aa,#0b2034cc),url('https://commons.wikimedia.org/wiki/Special:FilePath/Полярное%20сияние%20в%20Териберке.jpg?width=1800');background-size:cover;background-position:center}
+.cover:before{content:"❄  ✦  ❄  ✦  ❄";position:absolute;inset:16px;border:1px solid #d7bd88a8;pointer-events:none;display:flex;align-items:flex-start;justify-content:center;padding-top:20px;color:#f6e5bb;font-size:1.35rem;letter-spacing:.8em;text-shadow:0 2px 8px #061521}
+.cover:after{content:"🎅     🎄     ✨";position:absolute;bottom:24px;left:0;right:0;text-align:center;font-size:clamp(1.7rem,5vw,2.5rem);letter-spacing:.35em;filter:drop-shadow(0 3px 7px #061521)}
+.cover .overline{font:700 .66rem system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#e8ce9c}
+.cover h2{font:400 clamp(3rem,9vw,6.6rem)/.98 var(--serif);margin:32px 0 20px;color:#fff8e9}
+.cover h2 span{display:block;color:#e9d3a6;font-style:italic}
+.cover p{font-size:1.1rem;line-height:1.7;max-width:440px;color:#e3e8e4}
+.cover .date{margin-top:28px;color:#f0d7a4;letter-spacing:.17em;font: .72rem system-ui,sans-serif}
+.cover .cover-start{margin-top:44px;background:transparent;border-color:#e4ca98;color:#f6e8c9}
+.photo{min-height:100%;background-size:cover;background-position:center;position:relative}
+.photo:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#10283a45,transparent 55%)}
+.content{padding:clamp(25px,5vw,52px);display:flex;flex-direction:column;justify-content:center;position:relative}
+.content:after{content:'';position:absolute;right:17px;top:17px;width:32px;height:32px;border-top:1px solid #c5a36d;border-right:1px solid #c5a36d;opacity:.7}
+.chapter{font:700 .66rem system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#9a7842;margin-bottom:18px}
+.content h2{font:400 clamp(2.1rem,5vw,3.8rem)/1.04 var(--serif);letter-spacing:-.03em;margin:0 0 18px;color:#1b3447}
+.lead{font:italic 1.12rem/1.6 var(--serif);color:#4b606a;margin:0 0 24px}
+.details{font: .92rem/1.75 system-ui,sans-serif;color:#465963}
+.details p{margin:0 0 13px}
+.time{display:inline-block;margin-top:8px;border-top:1px solid #c8b58f;border-bottom:1px solid #c8b58f;padding:9px 0;color:#8b6a36;font:700 .7rem system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.page-number{position:absolute;bottom:18px;left:clamp(25px,5vw,52px);font: .65rem system-ui,sans-serif;letter-spacing:.16em;color:#9b9b8e}
+.nav{width:min(820px,100%);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 2px 0;color:#e8e1d2;font: .7rem system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.nav-btn{padding:12px 18px;white-space:nowrap}
+.nav-btn:disabled{opacity:.3;cursor:default;transform:none}
+.counter{color:#d5c59f;text-align:center;flex:1}
+.progress{width:min(820px,100%);height:2px;background:#ffffff2b;margin-top:13px}
+.progress span{display:block;height:100%;width:0;background:#d8bd88;transition:width .35s}
+.final-page{grid-template-columns:1fr!important;background:radial-gradient(ellipse at 50% 20%,#315d70 0,#17374b 48%,#0a1c30 100%)!important;color:#f7f1e4;text-align:center;border:2px solid #d8bd88}
+.final-page:before{content:"❄  ✨  ❄  🎅  ❄  ✨  ❄";position:absolute;top:28px;left:0;right:0;text-align:center;color:#f3dfb2;font-size:clamp(1.5rem,5vw,2.5rem);letter-spacing:.2em;text-shadow:0 2px 10px #061521}
+.final-page:after{content:"🎄  🎁  🎄  ✨  🎄";position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:clamp(1.7rem,5vw,2.6rem);letter-spacing:.2em;filter:drop-shadow(0 3px 8px #061521)}
+.final-page .content{align-items:center;padding:60px 30px}
+.final-page .content h2{color:#f8f0df;font-size:clamp(2.8rem,8vw,5.2rem)}
+.final-page .lead{color:#d8d8ca;max-width:480px}
+.final-page .details{color:#c6d1cd;max-width:500px}
+.final-page .chapter{color:#e5c98f}
+.final-page .content{padding-top:90px;padding-bottom:90px}
+.replay-btn{margin-top:34px;border:1px solid #e6cc98;background:#d8bd88;color:#183247;padding:15px 25px;border-radius:3px;letter-spacing:.12em;text-transform:uppercase;font:700 .72rem system-ui,sans-serif;cursor:pointer;box-shadow:0 5px 20px #06152155}
+.replay-btn:hover{background:#f0d9a8;transform:translateY(-2px)}
+@media(max-width:640px){
+ .envelope{min-height: min(660px,calc(100svh - 50px));padding:34px 22px}
+ .book-wrap{padding:16px 12px 20px;justify-content:flex-start}
+ .book,.page{min-height:0}
+ .page.active{grid-template-columns:1fr;grid-template-rows: minmax(220px,34svh) 1fr}
+ .page{border-radius:4px 8px 8px 4px}
+ .photo{min-height:220px}
+ .content{padding:26px 25px 48px;justify-content:flex-start}
+ .content h2{font-size:2.55rem}
+ .lead{font-size:1.05rem;margin-bottom:15px}
+ .details{font-size:.84rem;line-height:1.62}
+ .page-number{bottom:13px}
+ .page.cover.active{min-height:calc(100svh - 150px);padding:30px}
+ .nav{padding-top:14px;gap:6px;letter-spacing:.05em}
+ .nav-btn{padding:12px 11px;font-size:.61rem}
+ .counter{font-size:.62rem}
+ .final-page .content{justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+@import url('https://fonts.googleapis.com/css2?family=Marck+Script&family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+:root{--ink:#16334d;--blue:#244f70;--ice:#eaf3f7;--paper:#fbfaf4;--gold:#b58a4b;--muted:#71899a;--serif:'Cormorant Garamond',Georgia,serif}
+html{background:#dcebf2}
+body{color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;background:linear-gradient(180deg,#eaf5fa 0%,#d9eaf2 48%,#c9dce8 100%)}
+.snow{opacity:.42;background-image:radial-gradient(2px 2px at 12% 18%,#fff 55%,transparent 60%),radial-gradient(1px 1px at 82% 15%,#fff 55%,transparent 60%),radial-gradient(2px 2px at 72% 38%,#fff 55%,transparent 60%),radial-gradient(1px 1px at 26% 48%,#fff 55%,transparent 60%),radial-gradient(1px 1px at 91% 63%,#fff 55%,transparent 60%),radial-gradient(2px 2px at 8% 72%,#fff 55%,transparent 60%)}
+.envelope{width:min(438px,100%);min-height:min(610px,calc(100svh - 48px));padding:34px 28px 58px;justify-content:flex-end;color:#173c5b;border:10px solid #f8f7ef;outline:1px solid #91adc0;outline-offset:5px;border-radius:2px;background-image:linear-gradient(180deg,transparent 58%,rgba(250,250,244,.06) 68%,rgba(250,250,244,.88) 83%,#fbfaf4 100%),url('https://magic-craftroom.ru/wa-data/public/shop/products/89/05/589/images/13044/13044.970.jpg');background-position:center;background-size:cover;box-shadow:0 24px 60px #35546a38}
+.envelope:before,.envelope:after{display:none}
+.envelope .seal{display:none}
+.envelope h1{font:400 clamp(2.5rem,9vw,4rem)/1.05 'Marck Script',cursive;color:#173c5b;text-shadow:0 1px #fff;margin:0 0 15px}
+.envelope p{display:none}
+.open-btn,.nav-btn{border:1px solid #244f70;background:#244f70;color:#fffdf5;border-radius:2px;letter-spacing:.08em;text-transform:none;font:600 1rem 'Cormorant Garamond',serif}
+.open-btn:hover,.nav-btn:hover{background:#173c5b;color:white}
+.hint{display:none}
+.book-wrap{padding-top:28px}
+.book{filter:drop-shadow(0 18px 26px #42647b38)}
+.page{background:#fbfaf4;border:1px solid #d5e0df;border-radius:2px;box-shadow:inset 0 0 0 7px #fbfaf4,inset 0 0 0 8px #d5e2e4,0 2px 0 #fff}
+.page.active{animation:appear .45s ease both}
+.page.cover{color:#173c5b;border:8px solid #fbfaf4;outline:1px solid #a9bfca;outline-offset:-14px;background:radial-gradient(ellipse at 50% 34%,rgba(255,255,255,.92),rgba(230,242,247,.7) 43%,rgba(183,210,225,.86) 100%),linear-gradient(180deg,#e9f4f8 0%,#d8e9f0 60%,#9fbaca 100%)}
+.page.cover.active{background-image:radial-gradient(ellipse at 50% 20%,rgba(250,253,252,.96),rgba(224,239,245,.85) 55%,rgba(164,193,210,.8)),linear-gradient(180deg,#d9eaf1,#eef4f1);background-size:cover;background-position:center}
+.cover:before{content:"";inset:13px;border:1px solid #9db8c8;padding:0;display:block}
+.cover:after{content:"";height:34%;position:absolute;bottom:0;left:0;right:0;background:linear-gradient(0deg,rgba(249,249,242,.96),rgba(249,249,242,0));pointer-events:none}
+.cover .overline{color:#315d78}
+.cover h2{font:400 clamp(3.2rem,10vw,6rem)/.95 'Marck Script',cursive;color:#173c5b;text-shadow:0 1px 0 #fff;margin:24px 0 15px}
+.cover h2 span{color:#315d78}
+.cover p{color:#294c63;font-size:1.28rem;line-height:1.4;text-shadow:0 1px 0 #fff;max-width:430px}
+.cover .date{color:#315d78}
+.cover .cover-start{background:#244f70;border-color:#244f70;color:#fff}
+.photo{border:8px solid #fbfaf4;background-color:#dbe9ee}
+.photo:after{background:linear-gradient(0deg,#173b5422,transparent 55%)}
+.content{padding:clamp(28px,5vw,54px);background:radial-gradient(ellipse at 100% 0%,rgba(222,237,241,.55),transparent 42%),#fbfaf4}
+.content:after{right:22px;top:22px;width:25px;height:25px;border-color:#9bb6c3}
+.chapter{font:600 .75rem 'Cormorant Garamond',serif;letter-spacing:.18em;color:#6b8da0}
+.content h2{font:500 clamp(2.5rem,5.5vw,4rem)/.98 'Marck Script',cursive;letter-spacing:0;color:#173c5b}
+.lead{font:italic 1.28rem/1.35 'Cormorant Garamond',serif;color:#42647a}
+.details{font:500 1.02rem/1.6 'Cormorant Garamond',Georgia,serif;color:#354f5d}
+.time{border-color:#a9c0c9;color:#52778d;font:600 .83rem 'Cormorant Garamond',serif;letter-spacing:.1em}
+.page-number{color:#8aa2ad}
+.nav{color:#315d78;font:600 .8rem 'Cormorant Garamond',serif}
+.nav-btn{background:#f9faf5;color:#244f70;border-color:#a9bfca}
+.nav-btn:hover{background:#e8f1f3;color:#173c5b}
+.progress{background:#ffffffaa}.progress span{background:#6e9bb1}
+.final-page{background:radial-gradient(ellipse at 50% 20%,#eef6f7 0,#dcebf0 48%,#c7dce5 100%)!important;border:9px solid #fbfaf4!important;outline:1px solid #9db8c8}
+.final-page:before{content:"";inset:14px;border:1px solid #9db8c8;display:block}
+.final-page:after{content:"";height:38%;background:linear-gradient(0deg,rgba(249,249,242,.98),rgba(249,249,242,0));}
+.final-page .content{background:linear-gradient(180deg,transparent 0%,rgba(250,250,244,.78) 28%,#fbfaf4 75%);justify-content:flex-end}
+.final-page .content h2{font:400 clamp(3.5rem,9vw,5.7rem)/.95 'Marck Script',cursive;color:#173c5b}
+.final-page .lead{font:400 2rem 'Marck Script',cursive;color:#315d78}
+.final-page .time{font:400 1.8rem 'Marck Script',cursive;color:#315d78;border:0}
+.replay-btn{border:1px solid #244f70;background:#244f70;color:#fffdf5;border-radius:2px;font:600 1rem 'Cormorant Garamond',serif}
+.replay-btn:hover{background:#173c5b}
+@media(max-width:640px){
+ .envelope{min-height:min(610px,calc(100svh - 60px));padding-bottom:54px}
+ .page.cover.active{background-position:center}
+ .cover h2{font-size:3.6rem}
+ .cover p{font-size:1.15rem}
+ .content{padding:23px 24px 48px}
+ .content h2{font-size:2.9rem}
+ .lead{font-size:1.17rem}
+ .details{font-size:.98rem}
+ .final-page .content{justify-content:flex-end;padding-bottom:72px}
+}
+
+
+/* Festive closing page — a winter-night New Year celebration, not the opening postcard */
+.final-page{
+ position:relative!important;isolation:isolate;overflow:hidden;
+ background:
+  radial-gradient(ellipse at 50% 12%,rgba(255,224,151,.22),transparent 30%),
+  radial-gradient(circle at 16% 20%,rgba(255,245,205,.26) 0 1px,transparent 3px),
+  radial-gradient(circle at 83% 27%,rgba(255,245,205,.3) 0 1px,transparent 3px),
+  radial-gradient(ellipse at 50% 45%,#285b72 0,#173d57 48%,#0b263e 100%)!important;
+ border:9px solid #f8f4e9!important;outline:1px solid #b99458;
+ box-shadow:inset 0 0 0 2px rgba(220,190,130,.55),inset 0 0 75px rgba(3,19,33,.5);
+}
+.final-page:before{
+ content:"✦  ❄  ✧  ✦  ❄  ✧  ✦";
+ position:absolute;z-index:0;top:24px;left:0;right:0;
+ display:block;text-align:center;color:#f5dfad;
+ font:clamp(1.2rem,4vw,2rem) Georgia,serif;letter-spacing:.3em;
+ text-shadow:0 0 12px rgba(255,226,160,.8);pointer-events:none;
+}
+.final-page:after{
+ content:"✧  🎄  ✧       ✨       ✧  🎄  ✧";
+ position:absolute;z-index:0;left:0;right:0;bottom:15px;height:auto;
+ display:block;text-align:center;color:#f1d59a;
+ font:clamp(1.5rem,5vw,2.4rem) Georgia,serif;letter-spacing:.12em;
+ background:linear-gradient(0deg,rgba(5,24,39,.62),transparent 100%);
+ padding:32px 0 15px;filter:drop-shadow(0 2px 8px #061521);
+ pointer-events:none;
+}
+.final-page .content{
+ position:relative;z-index:2;align-items:center;justify-content:center;
+ min-height:100%;padding:88px 28px 100px;
+ background:radial-gradient(ellipse at center,rgba(12,39,58,.12),rgba(8,29,46,.04) 60%,transparent 100%);
+}
+.final-page .content:after{display:none}
+.final-page .content h2{
+ color:#fff4d8!important;font:400 clamp(3.8rem,10vw,6.2rem)/.92 'Marck Script',cursive;
+ text-shadow:0 3px 18px rgba(0,0,0,.4),0 0 25px rgba(255,219,145,.22);
+ margin:0 0 24px;
+}
+.final-page .lead{
+ color:#f2dfb9!important;font:400 clamp(1.8rem,5vw,2.5rem) 'Marck Script',cursive;
+ text-shadow:0 2px 10px #09263b;margin:0 0 10px;
+}
+.final-page .time{
+ color:#f4dca8!important;font:400 2rem 'Marck Script',cursive;
+ border:0;margin-top:8px;text-shadow:0 2px 8px #09263b;
+}
+.final-page .replay-btn{
+ position:relative;z-index:5;pointer-events:auto;display:inline-block;
+ margin-top:30px;padding:14px 28px;border:1px solid #f0d39a;
+ background:linear-gradient(180deg,#f3dfb5,#d7b779);color:#18374e;
+ border-radius:3px;font:600 1.08rem 'Cormorant Garamond',serif;
+ letter-spacing:.04em;cursor:pointer;box-shadow:0 5px 22px rgba(0,0,0,.3);
+}
+.final-page .replay-btn:hover{background:#fff0cc;transform:translateY(-2px)}
+@media(max-width:640px){
+ .page.final-page.active{
+  display:flex;flex-direction:column;justify-content:center;align-items:stretch;
+  grid-template-columns:none;grid-template-rows:none;
+  width:100%;min-height:calc(100svh - 36px);height:auto;
+ }
+ .final-page .content{
+  display:flex;flex:1 1 auto;width:100%;min-height:calc(100svh - 54px);
+  justify-content:center;align-items:center;padding:86px 22px 100px;
+ }
+ .final-page .content h2{font-size:4rem}
+ .final-page:after{bottom:8px}
+}
+
+
+/* Cover echoes the festive closing page; the postcard remains only on the opening envelope */
+.page.cover.active{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:
+  radial-gradient(ellipse at 50% 12%,rgba(255,224,151,.22),transparent 30%),
+  radial-gradient(circle at 16% 20%,rgba(255,245,205,.26) 0 1px,transparent 3px),
+  radial-gradient(circle at 83% 27%,rgba(255,245,205,.3) 0 1px,transparent 3px),
+  radial-gradient(ellipse at 50% 45%,#285b72 0,#173d57 48%,#0b263e 100%)!important;
+ border:9px solid #f8f4e9!important;outline:1px solid #b99458;
+ box-shadow:inset 0 0 0 2px rgba(220,190,130,.55),inset 0 0 75px rgba(3,19,33,.5);
+}
+.page.cover.active:before{
+ content:"✦  ❄  ✧  ✦  ❄  ✧  ✦";
+ position:absolute;z-index:0;inset:24px 0 auto;display:block;
+ border:0;padding:0;text-align:center;color:#f5dfad;
+ font:clamp(1.2rem,4vw,2rem) Georgia,serif;letter-spacing:.3em;
+ text-shadow:0 0 12px rgba(255,226,160,.8);pointer-events:none;
+}
+.page.cover.active:after{
+ content:"✧  🎄  ✧       ✨       ✧  🎄  ✧";
+ position:absolute;z-index:0;left:0;right:0;bottom:15px;height:auto;
+ display:block;text-align:center;color:#f1d59a;
+ font:clamp(1.5rem,5vw,2.4rem) Georgia,serif;letter-spacing:.12em;
+ background:linear-gradient(0deg,rgba(5,24,39,.62),transparent 100%);
+ padding:32px 0 15px;filter:drop-shadow(0 2px 8px #061521);pointer-events:none;
+}
+.page.cover.active h2{
+ position:relative;z-index:2;color:#fff4d8!important;
+ font:400 clamp(3.8rem,10vw,6.2rem)/.92 'Marck Script',cursive;
+ text-shadow:0 3px 18px rgba(0,0,0,.4),0 0 25px rgba(255,219,145,.22);
+ margin:0 0 24px;
+}
+.page.cover.active h2 span{color:#f2dfb9;font-style:normal}
+.page.cover.active p{
+ position:relative;z-index:2;color:#f2dfb9;
+ font:italic 1.28rem/1.5 'Cormorant Garamond',serif;
+ text-shadow:0 2px 10px #09263b;max-width:470px;
+}
+.page.cover.active .cover-start{
+ position:relative;z-index:5;margin-top:30px;padding:14px 28px;
+ border:1px solid #f0d39a;background:linear-gradient(180deg,#f3dfb5,#d7b779);
+ color:#18374e;border-radius:3px;font:600 1.08rem 'Cormorant Garamond',serif;
+ letter-spacing:.04em;box-shadow:0 5px 22px rgba(0,0,0,.3);
+}
+.page.cover.active .cover-start:hover{background:#fff0cc;transform:translateY(-2px)}
+@media(max-width:640px){
+ .page.cover.active{min-height:calc(100svh - 150px);padding:30px 22px}
+ .page.cover.active h2{font-size:4rem}
+ .page.cover.active p{font-size:1.15rem}
+ .page.cover.active:after{bottom:8px}
+}
+
+
+/* Alternate edition: Soviet tear-off wall calendar */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=PT+Serif:wght@400;700&display=swap');
+:root{--cal-paper:#f2e8cf;--cal-red:#a62925;--cal-ink:#29291f;--cal-green:#344638}
+html{background:#26382d}
+body{font-family:'PT Serif',Georgia,serif;color:var(--cal-ink);background:radial-gradient(ellipse at 50% 0%,#65705a 0,#3b4b3b 52%,#26372d 100%)}
+.snow{display:none}
+.gate{background:radial-gradient(ellipse at center,transparent 35%,#17271e55 100%)}
+.envelope{
+ width:min(480px,100%);min-height:min(650px,calc(100svh - 48px));padding:76px 30px 54px;
+ color:var(--cal-ink);border:0;border-radius:1px;outline:1px solid #d5c6a5;outline-offset:7px;
+ background:
+  radial-gradient(circle at 12% 18%,#9d87601a 0 1px,transparent 2px),
+  radial-gradient(circle at 76% 74%,#9d87601a 0 1px,transparent 2px),
+  linear-gradient(90deg,transparent 0 96%,#a6292518 96% 100%),
+  repeating-linear-gradient(0deg,#f5eddc 0 2px,#efe4ca 3px 4px);
+ box-shadow:0 20px 55px #101c1688,inset 0 0 0 12px #f7f0e2,inset 0 0 0 13px #c9b895;
+ justify-content:center
+}
+.envelope:before{content:"";position:absolute;top:0;left:0;right:0;height:22px;background:var(--cal-red);box-shadow:0 2px 0 #7f1e1b}
+.envelope:after{content:"";position:absolute;top:22px;left:0;right:0;height:10px;background:radial-gradient(circle at 8px 0,#3c4437 0 3px,transparent 3.5px) 0 0/24px 10px repeat-x}
+.envelope .seal{display:none}
+.envelope h1{font:500 clamp(3rem,9vw,4.6rem)/1.05 'PT Serif',Georgia,serif;color:var(--cal-red);text-shadow:none;margin:0 0 34px}
+.open-btn,.nav-btn,.replay-btn{background:var(--cal-red);border:1px solid #7f1e1b;color:#fff8e9;border-radius:0;font:600 1rem 'Oswald',sans-serif;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 3px 0 #75201b}
+.open-btn:hover,.nav-btn:hover,.replay-btn:hover{background:#84211e;color:white;transform:translateY(-1px)}
+.book-wrap{padding:30px 18px 26px}
+.book{width:min(820px,100%);filter:drop-shadow(0 18px 18px #101b1688)}
+.page{
+ background:
+  radial-gradient(circle at 17% 22%,#9d876012 0 1px,transparent 2px),
+  radial-gradient(circle at 83% 72%,#9d876012 0 1px,transparent 2px),
+  repeating-linear-gradient(0deg,#f5eddc 0 2px,#efe5cf 3px 4px);
+ border:0;border-radius:0;box-shadow:inset 0 0 0 10px #f7f0e2,inset 0 0 0 11px #c8b895,0 5px 0 #b5a684
+}
+.page.active{animation:appear .35s ease both}
+.page:not(.cover):not(.final-page):before{
+ content:"";position:absolute;z-index:4;top:0;left:0;right:0;height:18px;
+ background:radial-gradient(circle at 9px 0,#344638 0 3px,transparent 3.7px) 0 0/24px 18px repeat-x;
+ border-bottom:1px dashed #b9a987;pointer-events:none
+}
+.page:not(.cover):not(.final-page){padding-top:12px}
+.photo{filter:grayscale(.72) sepia(.28) contrast(.94);border:10px solid #f7f0e2;border-bottom-width:14px;min-height:100%}
+.photo:after{background:linear-gradient(0deg,#342d1e22,transparent 55%)}
+.content{background:transparent;padding:clamp(30px,5vw,56px);justify-content:center}
+.content:after{border-color:#b9a987;right:24px;top:25px}
+.chapter{
+ color:var(--cal-red);font:600 .86rem 'Oswald',sans-serif;letter-spacing:.13em;text-transform:uppercase;
+ padding:0 0 11px;margin:0 0 20px;border-bottom:1px dashed #b9a987
+}
+.content h2{font:700 clamp(2.2rem,5vw,3.8rem)/1.02 'PT Serif',Georgia,serif;color:#28382e;letter-spacing:-.02em}
+.lead{font:italic 1.15rem/1.5 'PT Serif',Georgia,serif;color:#5a5948}
+.details{font:400 .95rem/1.7 'PT Serif',Georgia,serif;color:#393b32}
+.details b{color:var(--cal-red)}
+.time{border-top:1px solid var(--cal-red);border-bottom:1px solid var(--cal-red);color:var(--cal-red);font:600 .8rem 'Oswald',sans-serif;letter-spacing:.08em}
+.page-number{color:#8e8067;font:500 .72rem 'Oswald',sans-serif}
+.nav{color:#f3e8d2;font:500 .82rem 'Oswald',sans-serif}
+.nav-btn{background:#f1e6ce;color:var(--cal-red);border:1px solid #c5b28d;box-shadow:0 3px 0 #b3a17e}
+.nav-btn:hover{background:#fff5df;color:#7f1e1b}
+.progress{background:#e8dcc4}.progress span{background:var(--cal-red)}
+.page.cover.active{
+ color:var(--cal-ink)!important;background:repeating-linear-gradient(0deg,#f5eddc 0 2px,#efe5cf 3px 4px)!important;
+ border:0!important;outline:1px solid #c8b895;outline-offset:-17px;box-shadow:inset 0 0 0 10px #f7f0e2,inset 0 0 0 11px #c8b895,0 5px 0 #b5a684
+}
+.page.cover.active:before{content:"";inset:0 0 auto;height:24px;border:0;padding:0;background:var(--cal-red);box-shadow:0 2px 0 #7f1e1b}
+.page.cover.active:after{content:"";height:12px;bottom:auto;top:24px;background:radial-gradient(circle at 9px 0,#344638 0 3px,transparent 3.7px) 0 0/24px 12px repeat-x;padding:0}
+.page.cover.active h2{font:700 clamp(3rem,9vw,5.7rem)/.98 'PT Serif',Georgia,serif;color:var(--cal-red)!important;text-shadow:none;margin:24px 0 18px}
+.page.cover.active h2 span{color:#344638}
+.page.cover.active p{font:italic 1.2rem/1.5 'PT Serif',Georgia,serif;color:#4a4b3d;text-shadow:none}
+.page.cover.active .cover-start{background:var(--cal-red);border:1px solid #7f1e1b;color:#fff8e9;font:600 1rem 'Oswald',sans-serif;text-transform:uppercase;box-shadow:0 3px 0 #75201b}
+.page.final-page{
+ background:repeating-linear-gradient(0deg,#f5eddc 0 2px,#efe5cf 3px 4px)!important;
+ border:0!important;outline:1px solid #c8b895;outline-offset:-17px;
+ box-shadow:inset 0 0 0 10px #f7f0e2,inset 0 0 0 11px #c8b895,0 5px 0 #b5a684
+}
+.page.final-page:before{content:"";position:absolute;top:0;left:0;right:0;height:24px;background:var(--cal-red);border:0}
+.page.final-page:after{content:"";height:12px;top:24px;bottom:auto;background:radial-gradient(circle at 9px 0,#344638 0 3px,transparent 3.7px) 0 0/24px 12px repeat-x;padding:0}
+.final-page .content{background:transparent;justify-content:center;padding:80px 30px}
+.final-page .content h2{font:700 clamp(3rem,9vw,5.5rem)/.98 'PT Serif',Georgia,serif;color:var(--cal-red)!important;text-shadow:none}
+.final-page .lead{font:italic 1.8rem 'PT Serif',Georgia,serif;color:#344638!important;text-shadow:none}
+.final-page .time{font:600 1.2rem 'Oswald',sans-serif;color:var(--cal-red)!important;text-shadow:none}
+.final-page .replay-btn{background:var(--cal-red);border:1px solid #7f1e1b;color:#fff8e9;box-shadow:0 3px 0 #75201b}
+@media(max-width:640px){
+ .envelope{min-height:min(620px,calc(100svh - 60px));padding:65px 24px 50px}
+ .page.active{grid-template-columns:1fr;grid-template-rows:minmax(190px,27svh) 1fr}
+ .page:not(.cover):not(.final-page){padding-top:10px}
+ .photo{min-height:190px;border-width:8px;border-bottom-width:10px}
+ .content{padding:24px 24px 48px}
+ .chapter{font-size:.78rem;margin-bottom:14px}
+ .content h2{font-size:2.5rem}
+ .details{font-size:.9rem}
+ .page.cover.active{min-height:calc(100svh - 150px);padding:36px 24px}
+ .page.cover.active h2{font-size:3.5rem}
+ .final-page .content{justify-content:center;padding:78px 24px 72px}
+ .final-page .content h2{font-size:3.8rem}
+ .nav-btn{padding:12px 12px;font-size:.78rem}
+}
+
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+<section class="gate" id="gate">
+ <div class="envelope">
+  <div class="seal">✦</div>
+  <h1>Для Маруси</h1>
+  <p><br></p>
+  <button class="open-btn" id="unseal">Жми!!!</button>
+  <div class="hint"></div>
+ </div>
+</section>
+<main class="book-wrap" id="bookWrap" aria-label="Путешествие Маруси по страницам">
+ <div class="book" id="book">
+  <article class="page cover active" data-page="0">
+   
+   <h2>Маруся <span>в Заполярье</span></h2>
+   <p>Туда, где море встречается с горами, снег укрывает землю, а ночное небо иногда загорается зелёным светом.</p>
+   
+   <button class="open-btn cover-start" data-next>Жми!</button>
+  </article>
+  <article class="page" data-page="1">
+   <div class="photo" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Murmansk%20railway%20station%20tracks%20and%20port%20from%20pedestrian%20bridge%2C%202016.jpg?width=1400')"></div>
+   <div class="content"><div class="chapter">Глава первая · 31 января · воскресенье</div><h2>На Север!</h2><p class="lead">Валим на край света! Впереди — огни Мурманска и первая ночь за Полярным кругом.</p><div class="details"><p><b>15:15</b> — вылет из Шереметьево, рейс SU1328.</p><p><b>17:55</b> — прилёт в Мурманск. Забираем чемодан, едем в Fanoteli и устраиваемся в нашем северном доме.</p><p>В 20:30 нас ждёт уютный ужин в «Царской охоте».</p></div><div class="time">День дороги · заселение в отель</div><span class="page-number">01 / 07</span></div>
+  </article>
+  <article class="page" data-page="2">
+   <div class="photo" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Поземка.jpg?width=1400')"></div>
+   <div class="content"><div class="chapter">Глава вторая · 1 февраля · понедельник</div><h2>По следам метели</h2><p class="lead">Снег, скорость и простор. А вечером — самое настоящее ожидание чуда.</p><div class="details"><p><b>12:00</b> — снегоходная трасса №2 «Восхождение». Один снегоход на двоих; тёплая экипировка нужна каждому.</p><p>Если останется время, до 21:00 заглянем к городским достопримечательностям — только если они будут доступны.</p><p><b>После 21:00</b> — выезжаем на охоту за северным сиянием.</p></div><div class="time">Снегоходы · 12:00 / сияние · после 21:00</div><span class="page-number">02 / 07</span></div>
+  </article>
+  <article class="page" data-page="3">
+   <div class="photo" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Пурга.jpg?width=1400')"></div>
+   <div class="content"><div class="chapter">Глава третья · 2 февраля · вторник</div><h2>Там, где кончается дорога</h2><p class="lead">Териберка. Баренцево море. Белые холмы и ветер с края Арктики.</p><div class="details"><p>Целый день посвящён поездке в Териберку. Будем смотреть на суровое северное побережье, гулять, фотографировать и ловить настроение настоящего Русского Севера.</p><p>Маршрут и остановки могут меняться из-за погоды и состояния дороги — здесь зима главная.</p></div><div class="time">Экскурсия · Териберка</div><span class="page-number">03 / 07</span></div>
+  </article>
+  <article class="page" data-page="4">
+   <div class="photo" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Reindeer%20and%20sleds%20at%20the%20Winter%20Festival%20in%20Lovozero%2C%20Kola%20Peninsula.jpg?width=1400')"></div>
+   <div class="content"><div class="chapter">Глава четвёртая · 3 февраля · среда</div><h2>В гостях у Севера</h2><p class="lead">Олени, саамские истории, традиции и гостеприимство тундры.</p><div class="details"><p>Отправляемся в саамскую деревню. Ориентир выезда — <b>09:00–09:30</b>, возвращение в Мурманск — <b>16:00–17:00</b>.</p><p>В программе — знакомство с культурой саамов и обед. Это день, чтобы услышать истории края и почувствовать его древний ритм.</p></div><div class="time">Саамская деревня · обед включён</div><span class="page-number">04 / 07</span></div>
+  </article>
+  <article class="page" data-page="5">
+   <div class="photo" style="background-image:url('https://murmansk.travel/storage/images/medium.63ac5c0005534.jpg')"></div>
+   <div class="content"><div class="chapter">Глава пятая · 4 февраля · четверг</div><h2>В объятиях Хибин</h2><p class="lead">Горы, снежные склоны и маленький город среди большого северного пейзажа.</p><div class="details"><p>Едем в зимний Кировск и Хибины. На эту экскурсию отведено примерно <b>11–13 часов</b>.</p><p>Будет много красивых видов. Одеваемся тепло, берём заряд для телефонов и оставляем место в памяти для фотографий.</p></div><div class="time">Кировск и Хибины · целый день</div><span class="page-number">05 / 07</span></div>
+  </article>
+  <article class="page" data-page="6">
+   <div class="photo" style="background-image:url('https://commons.wikimedia.org/wiki/Special:FilePath/Полярное%20сияние%20в%20Териберке.jpg?width=1400')"></div>
+   <div class="content"><div class="chapter">Глава шестая · 5 февраля · пятница</div><h2>Лёд и немного волшебства</h2><p class="lead">Последнее северное приключение — и дорога домой, полная впечатлений.</p><div class="details"><p><b>12:00</b> — айс-флоатинг. После — переодеться, согреться, перекусить и забрать чемодан из отеля.</p><p>Планируем выехать в аэропорт примерно в <b>17:00</b>. Рейс SU1329 отправляется в <b>18:55</b>, прилёт в Шереметьево — в <b>21:40</b>.</p></div><div class="time">Айс-флоатинг · 12:00 / домой · 18:55</div><span class="page-number">06 / 07</span></div>
+  </article>
+  <article class="page final-page" data-page="7">
+   <div class="content"><h2>С Новым<br>годом!</h2><p class="lead">Люблю тебя!</p><div class="time">Папа</div><button class="replay-btn" id="replay" type="button">Посмотреть ещё раз</button></div>
+  </article>
+ </div>
+ <div class="nav" id="navigation"><button class="nav-btn" id="prev" disabled>← Назад</button><button class="nav-btn" id="next">Дальше →</button></div>
+ <div class="progress" id="progressTrack"><span id="progress"></span></div>
+</main>
+<script>
+(()=>{const gate=document.getElementById('gate'),wrap=document.getElementById('bookWrap'),pages=[...document.querySelectorAll('.page')],prev=document.getElementById('prev'),next=document.getElementById('next'),progress=document.getElementById('progress'),navigation=document.getElementById('navigation'),progressTrack=document.getElementById('progressTrack');let index=0;
+function show(n){index=Math.max(0,Math.min(pages.length-1,n));pages.forEach((p,i)=>{p.classList.toggle('active',i===index)});prev.disabled=index===0;next.disabled=index===pages.length-1;navigation.style.display=index===pages.length-1?'none':'flex';progressTrack.style.display=index===pages.length-1?'none':'block';progress.style.width=(index/(pages.length-1)*100)+'%';}
+document.getElementById('unseal').addEventListener('click',()=>{gate.style.display='none';wrap.classList.add('show');show(0);window.scrollTo({top:0,behavior:'smooth'})});
+prev.addEventListener('click',()=>show(index-1));next.addEventListener('click',()=>show(index+1));
+document.querySelector('[data-next]').addEventListener('click',()=>show(1));
+window.replayBook=()=>{show(0);window.scrollTo({top:0,behavior:'smooth'});};document.getElementById('replay').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();show(0);window.scrollTo({top:0,behavior:'smooth'});});
+document.addEventListener('keydown',e=>{if(wrap.classList.contains('show')){if(e.key==='ArrowRight')show(index+1);if(e.key==='ArrowLeft')show(index-1)}});
+let startX=0;document.getElementById('book').addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX},{passive:true});document.getElementById('book').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>55)show(index+(dx<0?1:-1))},{passive:true});
+})();
+</script>
+</body>
+</html>
