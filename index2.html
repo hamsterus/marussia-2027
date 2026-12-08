@@ -531,6 +531,22 @@ body{font-family:'Zilla Slab',serif;color:var(--cal-ink);overflow-x:hidden}
   .page.cover.active{margin-top:38px;min-height:calc(100svh - 193px)}
 }
 
+
+/* Match the opening leaf and cover to the same calendar-sheet footprint as the itinerary pages */
+.envelope,
+.page.cover.active{
+  box-sizing:border-box;
+  width:min(560px,100%);
+  min-height:620px;
+}
+@media(max-width:640px){
+  .envelope,
+  .page.cover.active{
+    width:100%;
+    min-height:620px;
+  }
+}
+
 /* The opening calendar leaf tears away just like every following page */
 .envelope.calendar-falling{
   overflow:visible!important;
