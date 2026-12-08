@@ -370,6 +370,121 @@ body{font-family:'PT Serif',Georgia,serif;color:var(--cal-ink);background:radial
  .nav-btn{padding:12px 12px;font-size:.78rem}
 }
 
+
+/* Reference-matched tear-off calendar: compact paper leaf, red backing, pins and serrated edge */
+@import url('https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600;700&display=swap');
+:root{--leaf:#eeeae2;--leaf-shadow:#a5a4a4;--calendar-red:#b85b5b;--calendar-ink:#292b2c;--calendar-bg:#577386}
+html,body{min-height:100%;background:var(--calendar-bg)!important}
+body{font-family:'Zilla Slab',Georgia,serif;color:var(--calendar-ink);overflow-x:hidden}
+.snow{display:none}
+.gate{min-height:100svh;background:var(--calendar-bg)}
+.envelope{
+ position:relative;width:min(430px,calc(100vw - 42px));min-height:540px;
+ padding:85px 28px 45px;display:flex;justify-content:center;align-items:center;
+ border:0;border-radius:0;outline:0;background:var(--leaf);color:var(--calendar-ink);
+ box-shadow:0 10px 0 var(--leaf-shadow),0 22px 40px #17242c55;
+}
+.envelope:before{content:"";position:absolute;left:0;right:0;bottom:100%;height:45px;background:var(--calendar-red);z-index:2}
+.envelope:after{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:linear-gradient(135deg,transparent 7px,var(--leaf) 0) 0 0/14px 12px repeat-x,linear-gradient(225deg,transparent 7px,var(--leaf) 0) 7px 0/14px 12px repeat-x;pointer-events:none}
+.envelope .seal,.envelope p,.envelope .hint{display:none}
+.envelope h1{font:700 clamp(3rem,9vw,4.2rem)/1.05 'Zilla Slab',serif;color:var(--calendar-ink);margin:0 0 35px;text-shadow:none}
+.open-btn,.nav-btn,.replay-btn{font:600 1rem 'Zilla Slab',serif;letter-spacing:.04em;text-transform:none;border:0;border-radius:0;background:var(--calendar-red);color:#fff;padding:13px 22px;box-shadow:none}
+.open-btn:hover,.nav-btn:hover,.replay-btn:hover{background:#a64e4e;color:white;transform:none}
+.book-wrap{padding:60px 18px 30px}
+.book{width:min(690px,100%);min-height:0;filter:none;position:relative}
+.book:before,.book:after{content:"";position:absolute;z-index:10;top:-28px;width:10px;height:10px;border-radius:50%;background:#ddd;box-shadow:0 1px 2px #3338}
+.book:before{left:calc(50% - 48px)}.book:after{left:calc(50% + 38px)}
+.page{
+ position:relative;display:none;overflow:visible;min-height:0;width:100%;
+ padding:0;background:var(--leaf);border:0;border-radius:0;
+ box-shadow:0 10px 0 0 var(--leaf-shadow),0 18px 28px #1c2c3544;
+}
+.page.active{display:flex;flex-direction:column;animation:calendarAppear .25s ease both}
+@keyframes calendarAppear{from{opacity:.55;transform:translateY(7px)}to{opacity:1;transform:none}}
+.page:not(.cover):not(.final-page):before{
+ content:"";position:absolute;left:0;right:0;bottom:100%;height:45px;
+ background:var(--calendar-red);z-index:2
+}
+.page:not(.cover):not(.final-page):after,
+.page.cover.active:after,.page.final-page:after{
+ content:"";position:absolute;left:0;right:0;top:0;height:11px;z-index:5;
+ background:linear-gradient(135deg,transparent 7px,var(--leaf) 0) 0 0/14px 11px repeat-x,linear-gradient(225deg,transparent 7px,var(--leaf) 0) 7px 0/14px 11px repeat-x;
+ padding:0;pointer-events:none
+}
+.page:not(.cover):not(.final-page) .photo{
+ order:2;flex:0 0 215px;width:100%;min-height:215px;
+ border:0;border-top:8px solid var(--leaf);border-bottom:0;
+ filter:grayscale(.45) sepia(.12) contrast(.96);background-position:center 45%
+}
+.page:not(.cover):not(.final-page) .photo:after{display:none}
+.page:not(.cover):not(.final-page) .content{
+ order:1;display:flex;flex-direction:column;align-items:center;text-align:center;
+ padding:34px clamp(25px,6vw,65px) 25px;background:var(--leaf);min-height:0
+}
+.page:not(.cover):not(.final-page) .content:after{display:none}
+.page:not(.cover):not(.final-page) .content:before{
+ display:block;color:var(--calendar-ink);font:700 clamp(4.2rem,10vw,6.1rem)/.9 'Zilla Slab',serif;
+ letter-spacing:-.05em;margin:0 0 4px
+}
+.page[data-page="1"] .content:before{content:"31"}
+.page[data-page="2"] .content:before{content:"01"}
+.page[data-page="3"] .content:before{content:"02"}
+.page[data-page="4"] .content:before{content:"03"}
+.page[data-page="5"] .content:before{content:"04"}
+.page[data-page="6"] .content:before{content:"05"}
+.chapter{font:600 .82rem 'Zilla Slab',serif;letter-spacing:.13em;text-transform:uppercase;color:#555;margin:0 0 15px;padding:0;border:0}
+.content h2{font:700 clamp(2rem,5vw,3rem)/1.08 'Zilla Slab',serif;color:var(--calendar-ink);letter-spacing:0;margin:0 0 12px}
+.lead{font:italic 1.08rem/1.45 'Zilla Slab',serif;color:#555;margin:0 0 17px}
+.details{font:400 .98rem/1.5 'Zilla Slab',serif;color:#333;max-width:570px}
+.details p{margin:0 0 10px}.details b{color:#222}
+.time{display:inline-block;margin-top:8px;padding:8px 0 0;border:0;border-top:1px solid #b7b2aa;color:#555;font:600 .82rem 'Zilla Slab',serif;letter-spacing:.04em;text-transform:none}
+.page-number{position:static;margin-top:10px;color:#777;font:400 .72rem 'Zilla Slab',serif}
+.page.cover.active,.page.final-page{
+ min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ padding:65px 35px 48px;background:var(--leaf)!important;color:var(--calendar-ink);
+ border:0!important;outline:0;box-shadow:0 10px 0 var(--leaf-shadow),0 18px 28px #1c2c3544
+}
+.page.cover.active:before,.page.final-page:before{
+ content:"";position:absolute;left:0;right:0;bottom:100%;top:auto;height:45px;background:var(--calendar-red);border:0;z-index:2
+}
+.page.cover.active:after,.page.final-page:after{top:0;bottom:auto;height:11px;background:linear-gradient(135deg,transparent 7px,var(--leaf) 0) 0 0/14px 11px repeat-x,linear-gradient(225deg,transparent 7px,var(--leaf) 0) 7px 0/14px 11px repeat-x}
+.page.cover.active h2{font:700 clamp(3rem,9vw,5.3rem)/.98 'Zilla Slab',serif;color:var(--calendar-red)!important;text-shadow:none;margin:0 0 18px}
+.page.cover.active h2 span{color:var(--calendar-ink)}
+.page.cover.active p{font:italic 1.15rem/1.5 'Zilla Slab',serif;color:#555;text-shadow:none}
+.page.cover.active .cover-start{margin-top:24px;background:var(--calendar-red);border:0;color:white;font:600 1rem 'Zilla Slab',serif;box-shadow:none}
+.final-page .content{display:flex;align-items:center;justify-content:center;min-height:0;padding:20px;background:transparent}
+.final-page .content:after{display:none}
+.final-page .content h2{font:700 clamp(3rem,9vw,5.2rem)/.98 'Zilla Slab',serif;color:var(--calendar-red)!important;text-shadow:none}
+.final-page .lead{font:italic 1.8rem 'Zilla Slab',serif;color:#555!important}
+.final-page .time{font:600 1rem 'Zilla Slab',serif;color:#555!important}
+.final-page .replay-btn{margin-top:25px;background:var(--calendar-red);color:white;font:600 1rem 'Zilla Slab',serif}
+.nav{width:min(690px,100%);padding:22px 0 0;color:#e8e8e8;font:500 .9rem 'Zilla Slab',serif;letter-spacing:0;text-transform:none}
+.nav-btn{background:var(--leaf);color:#333;box-shadow:0 3px 0 var(--leaf-shadow)}
+.nav-btn:hover{background:#fff;color:#222}
+.nav-btn:disabled{opacity:.4}
+.progress{width:min(690px,100%);height:3px;margin-top:14px;background:#ffffff55}
+.progress span{background:var(--calendar-red)}
+@media(max-width:640px){
+ .book-wrap{padding:48px 14px 24px}
+ .book{width:100%}
+ .page:not(.cover):not(.final-page) .content{padding:27px 22px 20px}
+ .page:not(.cover):not(.final-page) .content:before{font-size:4.7rem}
+ .page:not(.cover):not(.final-page) .photo{flex-basis:180px;min-height:180px}
+ .chapter{font-size:.76rem;margin-bottom:12px}
+ .content h2{font-size:2.35rem}
+ .lead{font-size:1rem;margin-bottom:13px}
+ .details{font-size:.9rem;line-height:1.45}
+ .details p{margin-bottom:8px}
+ .time{font-size:.76rem}
+ .page.cover.active{min-height:calc(100svh - 160px);padding:55px 25px 40px}
+ .page.cover.active h2{font-size:3.5rem}
+ .page.final-page.active{min-height:calc(100svh - 155px)}
+ .final-page .content{padding:30px 20px}
+ .final-page .content h2{font-size:3.8rem}
+ .envelope{min-height:min(520px,calc(100svh - 70px))}
+ .nav{gap:8px}.nav-btn{padding:11px 14px;font-size:.9rem}
+}
+
 </style>
 </head>
 <body>
