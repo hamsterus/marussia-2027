@@ -1,46 +1,229 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10263b">
-  <title>Маруся, на край света!</title>
-  <style>
-    * { box-sizing: border-box; }
-    html, body { min-height: 100%; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      color: #fffaf0;
-      text-align: center;
-      background:
-        radial-gradient(ellipse at 50% 20%, rgba(80, 175, 157, .30), transparent 42%),
-        linear-gradient(160deg, #0b1c2d, #173b52 58%, #10263b);
-      font-family: Georgia, "Times New Roman", serif;
-    }
-    h1 {
-      margin: 0;
-      font-size: clamp(2.5rem, 10vw, 5.5rem);
-      font-weight: 400;
-      line-height: 1.05;
-    }
-    p {
-      margin: 1.2rem 0 0;
-      color: #f2d69a;
-      font: 600 .8rem/1.5 system-ui, sans-serif;
-      letter-spacing: .18em;
-    }
-    .star { color: #f2d69a; font-size: 1.5rem; margin-bottom: 1.2rem; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071b2b">
+<meta name="description" content="Подарочное путешествие Маруси на Кольский полуостров — 31 января — 5 февраля 2027.">
+<title>Маруся, на край света! — Кольский, 2027</title>
+<style>
+:root{--night:#071b2b;--deep:#0d2b3b;--ice:#dff4ef;--mint:#9ed9c7;--gold:#f2d69a;--cream:#fff8e9;--muted:#b7c9c8;--line:rgba(223,244,239,.16);--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--cream);font-family:var(--sans);line-height:1.55}
+a{color:inherit}
+.hero{min-height:94svh;position:relative;display:grid;place-items:center;overflow:hidden;text-align:center;padding:80px 22px 76px;background:radial-gradient(ellipse at 50% 20%,rgba(92,191,164,.22),transparent 40%),linear-gradient(180deg,#071827 0%,#102f40 58%,#183c4a 100%)}
+.hero:before,.hero:after{content:"";position:absolute;inset:auto -15% 12%;height:42%;border-radius:50%;filter:blur(35px);opacity:.48;pointer-events:none}
+.hero:before{background:linear-gradient(90deg,transparent,#3b9c8c 35%,#9dcf9d 54%,#597caa 72%,transparent);transform:rotate(-9deg)}
+.hero:after{inset:18% -20% auto;height:24%;background:linear-gradient(90deg,transparent,#3c8d8a 40%,#8bbd9e 58%,transparent);transform:rotate(8deg);opacity:.25}
+.stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 12% 18%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 82% 15%,#fff 50%,transparent 60%),radial-gradient(2px 2px at 72% 38%,#f2d69a 50%,transparent 60%),radial-gradient(1px 1px at 26% 48%,#fff 50%,transparent 60%),radial-gradient(1px 1px at 91% 63%,#fff 50%,transparent 60%),radial-gradient(2px 2px at 8% 72%,#fff 50%,transparent 60%);opacity:.8}
+.hero-inner{position:relative;z-index:1;max-width:850px}
+.eyebrow{color:var(--gold);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;font-weight:700}
+.hero h1{font:400 clamp(3.1rem,11vw,7.6rem)/.98 var(--serif);letter-spacing:-.045em;margin:24px 0 20px;text-shadow:0 8px 40px #071827}
+.hero h1 span{display:block;color:#d9f0e5;font-style:italic}
+.hero-sub{font:400 clamp(1.05rem,3vw,1.35rem)/1.5 var(--serif);color:#e5e8d9;margin:0 auto;max-width:570px}
+.date-ribbon{display:inline-flex;align-items:center;gap:12px;margin-top:34px;padding:11px 18px;border:1px solid rgba(242,214,154,.5);border-radius:99px;color:var(--gold);font-size:.78rem;letter-spacing:.13em}
+.scroll{display:block;margin-top:52px;color:var(--muted);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none}
+.scroll:after{content:"↓";display:block;font-size:1.25rem;color:var(--gold);margin-top:7px}
+.wrap{width:min(1080px,calc(100% - 36px));margin:auto}
+.intro{padding:80px 0 60px;text-align:center}
+.kicker{color:var(--mint);font-size:.7rem;letter-spacing:.23em;text-transform:uppercase;font-weight:750}
+h2{font:400 clamp(2.2rem,6vw,4rem)/1.08 var(--serif);margin:12px 0 18px;letter-spacing:-.025em}
+.intro p{max-width:650px;margin:0 auto;color:#c5d5d0;font:400 1.08rem/1.8 var(--serif)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:38px auto 0;max-width:760px}
+.stat{padding:18px 10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat strong{display:block;color:var(--gold);font:400 1.8rem var(--serif)}
+.stat span{font-size:.72rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.section{padding:65px 0}
+.section-head{text-align:center;margin-bottom:34px}
+.section-head p{color:var(--muted);max-width:580px;margin:0 auto}
+.days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.day{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(24,62,75,.9),rgba(10,34,48,.96));padding:25px;min-height:250px}
+.day:before{content:attr(data-symbol);position:absolute;right:18px;top:2px;font-size:5.2rem;opacity:.13;filter:grayscale(1)}
+.day-top{display:flex;align-items:center;gap:12px;margin-bottom:17px}
+.day-num{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(242,214,154,.12);border:1px solid rgba(242,214,154,.38);color:var(--gold);font:1rem var(--serif)}
+.day-date{color:var(--gold);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;font-weight:750}
+.day h3{font:400 1.75rem/1.15 var(--serif);margin:0 0 10px}
+.day p{color:#c3d3cf;margin:0 0 14px;font-size:.92rem}
+.tag{display:inline-block;border:1px solid rgba(158,217,199,.35);border-radius:30px;padding:5px 10px;color:var(--mint);font-size:.68rem;letter-spacing:.04em}
+.day details{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.day summary{cursor:pointer;color:var(--gold);font-size:.78rem;list-style:none}
+.day summary::-webkit-details-marker{display:none}
+.day summary:after{content:"＋";float:right}
+.day details[open] summary:after{content:"−"}
+.day details p{margin:12px 0 0;font-size:.85rem}
+.day.wide{grid-column:1/-1;min-height:unset}
+.day.wide .wide-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}
+.note{padding:22px;border-radius:16px;background:rgba(242,214,154,.08);border:1px solid rgba(242,214,154,.22);color:#e8dfc8;font-size:.88rem}
+.note strong{color:var(--gold)}
+.travel{padding:65px 0;background:linear-gradient(180deg,rgba(18,53,66,.45),rgba(7,27,43,.2))}
+.route{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.flight{border:1px solid var(--line);border-radius:18px;padding:24px;background:rgba(17,48,62,.7)}
+.flight-label{color:var(--mint);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase}
+.flight h3{font:400 1.4rem var(--serif);margin:8px 0 18px}
+.flight-line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.airport strong{display:block;font:400 2.2rem var(--serif)}
+.airport small{color:var(--muted);font-size:.72rem}
+.plane{flex:1;text-align:center;color:var(--gold);font-size:1.35rem}
+.plane:before{content:"";display:block;border-top:1px solid rgba(242,214,154,.45);margin-bottom:8px}
+.flight-time{display:flex;justify-content:space-between;margin-top:15px;color:#d9e3dc;font-size:.82rem}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.info{padding:22px;border-radius:18px;background:rgba(20,56,68,.65);border:1px solid var(--line)}
+.info .ico{font-size:1.5rem}
+.info h3{font:400 1.25rem var(--serif);margin:8px 0}
+.info p{color:var(--muted);font-size:.85rem;margin:0}
+.extra{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.extra-card{padding:24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(25,62,74,.7),rgba(10,34,48,.8))}
+.extra-card h3{font:400 1.5rem var(--serif);margin:0 0 8px}
+.extra-card p{color:var(--muted);font-size:.88rem;margin:0}
+.extra-card .status{display:inline-block;margin-top:14px;color:var(--gold);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+.footer{padding:70px 20px 36px;text-align:center;background:radial-gradient(ellipse at 50% 0,rgba(72,145,128,.18),transparent 55%)}
+.footer .snow{color:var(--gold);font-size:1.5rem;letter-spacing:.5em}
+.footer h2{font-size:clamp(2.3rem,7vw,4.5rem);margin:18px 0}
+.footer p{color:var(--muted);font:1rem var(--serif)}
+.footer small{display:block;margin-top:42px;color:#718b8c;font-size:.68rem;letter-spacing:.08em}
+.toplink{display:inline-block;margin-top:18px;color:var(--gold);text-decoration:none;font-size:.8rem}
+@media(max-width:700px){
+ .hero{min-height:88svh;padding:65px 18px}
+ .intro{padding:60px 0 35px}
+ .section{padding:48px 0}
+ .days,.route,.extra{grid-template-columns:1fr}
+ .day.wide{grid-column:auto}
+ .day.wide .wide-grid{grid-template-columns:1fr}
+ .info-grid{grid-template-columns:1fr}
+ .stats{gap:4px}
+ .stat strong{font-size:1.5rem}
+ .stat span{font-size:.62rem}
+ .day{padding:22px;min-height:unset}
+ .airport strong{font-size:1.8rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <main>
-    <div class="star" aria-hidden="true">✦ ❄ ✦</div>
-    <h1>Маруся,<br>на край света!</h1>
-    <p>31 ЯНВАРЯ — 5 ФЕВРАЛЯ 2027</p>
-  </main>
+<header class="hero" id="top">
+ <div class="stars" aria-hidden="true"></div>
+ <div class="hero-inner">
+  <div class="eyebrow">Подарок, который станет приключением</div>
+  <h1>Маруся,<span>на край света!</span></h1>
+  <p class="hero-sub">Туда, где зимнее море встречается с горами,<br>а небо умеет светиться.</p>
+  <div class="date-ribbon">✦ &nbsp; 31 января — 5 февраля 2027 &nbsp; ✦</div>
+  <a class="scroll" href="#journey">Открыть путешествие</a>
+ </div>
+</header>
+
+<main>
+<section class="intro wrap">
+ <div class="kicker">Кольский полуостров · Заполярье</div>
+ <h2>Шесть дней настоящей зимы</h2>
+ <p>Нас ждут Мурманск и суровое Баренцево море, бескрайняя тундра, саамские истории, снегоходная трасса, Хибины и, если повезёт с погодой, северное сияние. Это наше большое северное приключение — только для нас двоих.</p>
+ <div class="stats">
+  <div class="stat"><strong>2</strong><span>путешественника</span></div>
+  <div class="stat"><strong>5</strong><span>ночей на Севере</span></div>
+  <div class="stat"><strong>6</strong><span>дней приключений</span></div>
+ </div>
+</section>
+
+<section class="section wrap" id="journey">
+ <div class="section-head">
+  <div class="kicker">Наш маршрут</div>
+  <h2>День за днём</h2>
+  <p>Программа экскурсий уже забронирована. Время основных выездов сохраняем — вокруг них и строим наше путешествие.</p>
+ </div>
+ <div class="days">
+  <article class="day" data-symbol="✈️">
+   <div class="day-top"><div class="day-num">31</div><div class="day-date">Воскресенье · январь</div></div>
+   <h3>На Север!</h3>
+   <p>Дорога из Москвы в Мурманск, заселение в отель и первый вечер за Полярным кругом.</p>
+   <span class="tag">Перелёт SU1328 · 15:15</span>
+   <details><summary>План дня</summary><p>11:00 — выезд из дома на такси. 12:15–12:30 — ориентир прибытия в Шереметьево. Вылет в 15:15, прилёт в 17:55. Получаем багаж, берём такси в аэропорту и едем в Fanoteli. Заселение ориентировочно 19:15–19:45. На 20:30 хочется поужинать в «Царской охоте» — это пока пожелание, столик не забронирован.</p></details>
+  </article>
+  <article class="day" data-symbol="❄️">
+   <div class="day-top"><div class="day-num">01</div><div class="day-date">Понедельник · февраль</div></div>
+   <h3>Снегоходы и сияние</h3>
+   <p>Днём — снежная трасса «Восхождение», вечером — первая охота за северным сиянием.</p>
+   <span class="tag">Снегоходы · 12:00</span>
+   <details><summary>План дня</summary><p>В 12:00 — заезд по трассе №2 «Восхождение»: один снегоход на двоих, экипировка нужна обоим. Продолжительность заезда уточняется. После 21:00 — выезд на охоту за северным сиянием. Если между активностями останется время и будут открыты, попробуем увидеть городские места: памятник «Алёша» и колесо обозрения у Семёновского озера. Это гибкий план, не обязательная часть программы.</p></details>
+  </article>
+  <article class="day" data-symbol="🌊">
+   <div class="day-top"><div class="day-num">02</div><div class="day-date">Вторник · февраль</div></div>
+   <h3>Край земли — Териберка</h3>
+   <p>Место, где заканчивается дорога и начинается большое арктическое море.</p>
+   <span class="tag">Экскурсия · Териберка</span>
+   <details><summary>Что нас ждёт</summary><p>Целый день на побережье Баренцева моря: северные пейзажи, суровый ветер, простор и фотографии, которые захочется пересматривать. Детали остановок зависят от погоды и состояния дороги.</p></details>
+  </article>
+  <article class="day" data-symbol="🦌">
+   <div class="day-top"><div class="day-num">03</div><div class="day-date">Среда · февраль</div></div>
+   <h3>В гости к саамам</h3>
+   <p>Знакомство с культурой коренных народов Севера и обед в саамской деревне.</p>
+   <span class="tag">Ориентир выезда · 09:00–09:30</span>
+   <details><summary>План дня</summary><p>Ориентировочное возвращение в Мурманск — 16:00–17:00. Саамский обед включён в программу. После возвращения можно будет спокойно отдохнуть. Посещение ледокола «Ленин» в этот день пока не закладываем: музей обычно закрывается раньше нашего возвращения.</p></details>
+  </article>
+  <article class="day" data-symbol="🏔️">
+   <div class="day-top"><div class="day-num">04</div><div class="day-date">Четверг · февраль</div></div>
+   <h3>Хибины и Кировск</h3>
+   <p>Большие горы, заснеженные долины и совсем другой северный пейзаж.</p>
+   <span class="tag">Экскурсия · 11–13 часов</span>
+   <details><summary>План дня</summary><p>Почти целый день проведём в зимнем Кировске и Хибинах. Тёплая одежда, заряженные телефоны и фотоаппараты — обязательны. Точный маршрут зависит от погодных условий.</p></details>
+  </article>
+  <article class="day" data-symbol="🧊">
+   <div class="day-top"><div class="day-num">05</div><div class="day-date">Пятница · февраль</div></div>
+   <h3>Лёд, вода и домой</h3>
+   <p>Необычное арктическое впечатление — айс-флоатинг, а вечером возвращаемся в Москву.</p>
+   <span class="tag">Айс-флоатинг · 12:00</span>
+   <details><summary>План дня</summary><p>Утром завтракаем и освобождаем номер до 12:00. Чемодан планируем оставить в отеле — хранение нужно подтвердить. В 12:00 — айс-флоатинг. После — переодеться, согреться, перекусить, забрать багаж. Предварительно выехать в аэропорт около 17:00. Обратный рейс SU1329 — 18:55.</p></details>
+  </article>
+  <article class="day wide" data-symbol="✨">
+   <div class="wide-grid">
+    <div><div class="kicker">Самое главное</div><h3>Поймать северное сияние</h3><p>Мы отправляемся за ним вечером 1 февраля. Природа не обещает расписания, но мы дадим ей шанс удивить нас.</p></div>
+    <div class="note"><strong>Маленькое правило Севера</strong><br>Тёплые слои одежды, свободная память в телефоне и готовность немного подождать. Если небо будет ясным и солнечная активность позволит — увидим настоящее волшебство.</div>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section class="travel">
+ <div class="wrap">
+  <div class="section-head"><div class="kicker">Как добираемся</div><h2>Билеты на Север</h2><p>Прямые рейсы Аэрофлота между Москвой и Мурманском.</p></div>
+  <div class="route">
+   <article class="flight">
+    <div class="flight-label">31 января 2027 · SU1328</div><h3>Москва → Мурманск</h3>
+    <div class="flight-line"><div class="airport"><strong>15:15</strong><small>Шереметьево</small></div><div class="plane">✈</div><div class="airport"><strong>17:55</strong><small>Мурманск</small></div></div>
+    <div class="flight-time"><span>Вылет</span><span>Прилёт</span></div>
+   </article>
+   <article class="flight">
+    <div class="flight-label">5 февраля 2027 · SU1329</div><h3>Мурманск → Москва</h3>
+    <div class="flight-line"><div class="airport"><strong>18:55</strong><small>Мурманск</small></div><div class="plane">✈</div><div class="airport"><strong>21:40</strong><small>Шереметьево</small></div></div>
+    <div class="flight-time"><span>Вылет</span><span>Прилёт</span></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="section wrap">
+ <div class="section-head"><div class="kicker">Наш дом на Севере</div><h2>Где будем жить</h2></div>
+ <div class="info-grid">
+  <article class="info"><div class="ico">🏡</div><h3>Fanoteli</h3><p>Отель в Мурманске. Заезд 31 января, выезд 5 февраля. Пять ночей.</p></article>
+  <article class="info"><div class="ico">🍳</div><h3>Завтраки</h3><p>В основном туре предусмотрено 4 завтрака и один саамский обед. Завтрак за дополнительную ночь 31 января уточним.</p></article>
+  <article class="info"><div class="ico">🧳</div><h3>Багаж</h3><p>Один общий чемодан на двоих. На обратном рейсе распределение багажа ещё нужно проверить.</p></article>
+ </div>
+</section>
+
+<section class="section wrap">
+ <div class="section-head"><div class="kicker">Если останется время</div><h2>Ещё пара северных открытий</h2><p>Эти места не входят в забронированные экскурсии. Добавим их, только если совпадут время, погода и режим работы.</p></div>
+ <div class="extra">
+  <article class="extra-card"><h3>⚓ Атомный ледокол «Ленин»</h3><p>Очень хочется попасть внутрь первого в мире атомного ледокола. Посещение пока не подтверждено: расписание музея и свободное окно в нашей программе нужно проверить ближе к поездке.</p><span class="status">В планах · без брони</span></article>
+  <article class="extra-card"><h3>🌟 Памятник «Алёша»</h3><p>Памятник защитникам Заполярья. Доступ на территорию может быть ограничен из-за реставрации; возможно, получится посмотреть на него издалека.</p><span class="status">В планах · доступ уточнить</span></article>
+ </div>
+</section>
+</main>
+
+<footer class="footer">
+ <div class="snow">✦ ❄ ✦</div>
+ <h2>Север уже ждёт нас</h2>
+ <p>31 января — 5 февраля 2027<br>Маруся и папа · большое заполярное приключение</p>
+ <a class="toplink" href="#top">↑ Наверх</a>
+ <small>Сделано с любовью и предвкушением путешествия</small>
+</footer>
 </body>
 </html>
