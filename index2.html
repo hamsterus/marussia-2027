@@ -336,6 +336,30 @@ body{font-family:'Zilla Slab',serif;color:var(--cal-ink);overflow-x:hidden}
  .envelope{min-height:min(520px,calc(100svh - 70px))}
  .nav{gap:8px}.nav-btn{padding:11px 14px;font-size:.88rem}
 }
+
+/* Actual falling tear-off page transition */
+.book{position:relative;isolation:isolate}
+.calendar-falling{
+ transform-origin:top left;
+ backface-visibility:hidden;
+ box-shadow:0 10px 0 var(--cal-shadow),0 18px 26px #263b4855;
+}
+.calendar-falling.falling-now{
+ animation:calendarPageTear .88s cubic-bezier(.45,.02,.72,.48) forwards!important;
+}
+@keyframes calendarPageTear{
+ 0%{transform:rotate(0deg) translate3d(0,0,0);opacity:1}
+ 18%{transform:rotate(2deg) translate3d(0,0,0);opacity:1}
+ 100%{transform:rotate(11deg) translate3d(95px,360px,0);opacity:0}
+}
+@media(max-width:640px){
+ @keyframes calendarPageTear{
+  0%{transform:rotate(0deg) translate3d(0,0,0);opacity:1}
+  18%{transform:rotate(2deg) translate3d(0,0,0);opacity:1}
+  100%{transform:rotate(10deg) translate3d(45px,260px,0);opacity:0}
+ }
+}
+
 </style>
 </head>
 <body>
@@ -391,7 +415,38 @@ body{font-family:'Zilla Slab',serif;color:var(--cal-ink);overflow-x:hidden}
 </main>
 <script>
 (()=>{const gate=document.getElementById('gate'),wrap=document.getElementById('bookWrap'),pages=[...document.querySelectorAll('.page')],prev=document.getElementById('prev'),next=document.getElementById('next'),progress=document.getElementById('progress'),navigation=document.getElementById('navigation'),progressTrack=document.getElementById('progressTrack');let index=0;
-function show(n){index=Math.max(0,Math.min(pages.length-1,n));pages.forEach((p,i)=>{p.classList.toggle('active',i===index)});prev.disabled=index===0;next.disabled=index===pages.length-1;navigation.style.display=index===pages.length-1?'none':'flex';progressTrack.style.display=index===pages.length-1?'none':'block';progress.style.width=(index/(pages.length-1)*100)+'%';}
+function show(n){
+ const target=Math.max(0,Math.min(pages.length-1,n));
+ if(target===index)return;
+ const current=pages[index];
+ if(current&&current.classList.contains('active')){
+  const bookRect=book.getBoundingClientRect();
+  const pageRect=current.getBoundingClientRect();
+  const falling=current.cloneNode(true);
+  falling.classList.remove('active');
+  falling.classList.add('calendar-falling');
+  falling.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+  falling.style.position='absolute';
+  falling.style.left=(pageRect.left-bookRect.left+book.scrollLeft)+'px';
+  falling.style.top=(pageRect.top-bookRect.top+book.scrollTop)+'px';
+  falling.style.width=pageRect.width+'px';
+  falling.style.height=pageRect.height+'px';
+  falling.style.margin='0';
+  falling.style.display='flex';
+  falling.style.zIndex='100';
+  falling.style.pointerEvents='none';
+  book.appendChild(falling);
+  requestAnimationFrame(()=>falling.classList.add('falling-now'));
+  setTimeout(()=>falling.remove(),950);
+ }
+ index=target;
+ pages.forEach((p,i)=>p.classList.toggle('active',i===index));
+ prev.disabled=index===0;
+ next.disabled=index===pages.length-1;
+ navigation.style.display=index===pages.length-1?'none':'flex';
+ progressTrack.style.display=index===pages.length-1?'none':'block';
+ progress.style.width=(index/(pages.length-1)*100)+'%';
+}
 document.getElementById('unseal').addEventListener('click',()=>{gate.style.display='none';wrap.classList.add('show');show(0);window.scrollTo({top:0,behavior:'smooth'})});
 prev.addEventListener('click',()=>show(index-1));next.addEventListener('click',()=>show(index+1));
 document.querySelector('[data-next]').addEventListener('click',()=>show(1));
