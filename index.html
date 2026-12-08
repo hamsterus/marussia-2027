@@ -207,7 +207,15 @@ body{color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;background:
 }
 .final-page .replay-btn:hover{background:#fff0cc;transform:translateY(-2px)}
 @media(max-width:640px){
- .final-page .content{justify-content:center;padding:86px 22px 100px}
+ .page.final-page.active{
+  display:flex;flex-direction:column;justify-content:center;align-items:stretch;
+  grid-template-columns:none;grid-template-rows:none;
+  width:100%;min-height:calc(100svh - 36px);height:auto;
+ }
+ .final-page .content{
+  display:flex;flex:1 1 auto;width:100%;min-height:calc(100svh - 54px);
+  justify-content:center;align-items:center;padding:86px 22px 100px;
+ }
  .final-page .content h2{font-size:4rem}
  .final-page:after{bottom:8px}
 }
@@ -259,7 +267,7 @@ body{color:var(--ink);font-family:'Cormorant Garamond',Georgia,serif;background:
    <div class="content"><div class="chapter">Глава шестая · 5 февраля · пятница</div><h2>Лёд и немного волшебства</h2><p class="lead">Последнее северное приключение — и дорога домой, полная впечатлений.</p><div class="details"><p><b>12:00</b> — айс-флоатинг. После — переодеться, согреться, перекусить и забрать чемодан из отеля (хранение багажа нужно подтвердить).</p><p>Планируем выехать в аэропорт примерно в <b>17:00</b>. Рейс SU1329 отправляется в <b>18:55</b>, прилёт в Шереметьево — в <b>21:40</b>.</p></div><div class="time">Айс-флоатинг · 12:00 / домой · 18:55</div><span class="page-number">06 / 07</span></div>
   </article>
   <article class="page final-page" data-page="7">
-   <div class="content"><h2>С Новым<br>годом!</h2><p class="lead">Люблю тебя!</p><div class="time">Папа</div><button class="replay-btn" id="replay" type="button" onclick="window.replayBook && window.replayBook()">Посмотреть ещё раз</button></div>
+   <div class="content"><h2>С Новым<br>годом!</h2><p class="lead">Люблю тебя!</p><div class="time">Папа</div><button class="replay-btn" id="replay" type="button">Посмотреть ещё раз</button></div>
   </article>
  </div>
  <div class="nav" id="navigation"><button class="nav-btn" id="prev" disabled>← Назад</button><button class="nav-btn" id="next">Дальше →</button></div>
@@ -271,7 +279,7 @@ function show(n){index=Math.max(0,Math.min(pages.length-1,n));pages.forEach((p,i
 document.getElementById('unseal').addEventListener('click',()=>{gate.style.display='none';wrap.classList.add('show');show(0);window.scrollTo({top:0,behavior:'smooth'})});
 prev.addEventListener('click',()=>show(index-1));next.addEventListener('click',()=>show(index+1));
 document.querySelector('[data-next]').addEventListener('click',()=>show(1));
-window.replayBook=()=>{show(0);window.scrollTo({top:0,behavior:'smooth'});};document.getElementById('replay').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();window.replayBook();});
+window.replayBook=()=>{show(0);window.scrollTo({top:0,behavior:'smooth'});};document.getElementById('replay').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();show(0);window.scrollTo({top:0,behavior:'smooth'});});
 document.addEventListener('keydown',e=>{if(wrap.classList.contains('show')){if(e.key==='ArrowRight')show(index+1);if(e.key==='ArrowLeft')show(index-1)}});
 let startX=0;document.getElementById('book').addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX},{passive:true});document.getElementById('book').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>55)show(index+(dx<0?1:-1))},{passive:true});
 })();
